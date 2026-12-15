@@ -2,7 +2,8 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Menu, X, Calendar, Globe2, Coins } from 'lucide-react';
-import { usePreferences, GOOGLE_TRANSLATE_LANGUAGES, type Currency, type Language } from '../context/PreferencesContext';
+import { useTranslation } from 'react-i18next';
+import { usePreferences, SUPPORTED_LANGUAGES, type Currency, type Language } from '../context/PreferencesContext';
 import { NAVIGATION_LINKS, APP_NAME } from '../constants';
 import { prefetchRoute } from '../utils/routePrefetch';
 import { Z_INDEX } from '../tokens';
@@ -14,8 +15,20 @@ const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { currency, language, setCurrency, setLanguage } = usePreferences();
   const mobileMenuRef = useRef<HTMLDivElement>(null);
+
+  const translatedNavLabel = (path: string, fallback: string) => {
+    const keyByPath: Record<string, string> = {
+      '/': 'navigation.home',
+      '/mountain-villas': 'navigation.mountainVillas',
+      '/urban-apartments': 'navigation.urbanApartments',
+      '/safaris': 'navigation.safaris',
+      '/others': 'navigation.others',
+    };
+    return keyByPath[path] ? t(keyByPath[path]) : fallback;
+  };
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 16);
@@ -85,7 +98,7 @@ const Navbar: React.FC = () => {
       }`}
       style={{ zIndex: Z_INDEX.fixed }}
       role="navigation"
-      aria-label="Main navigation"
+      aria-label={t('navigation.main')}
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-8">
         <div className="flex items-center justify-between gap-2 sm:gap-4 min-h-[3.25rem] sm:min-h-[3.5rem]">
@@ -94,7 +107,7 @@ const Navbar: React.FC = () => {
             to="/"
             onClick={handleLogoClick}
             className="shrink-0 flex items-center gap-2 sm:gap-3 group"
-            aria-label={`${APP_NAME} — Home`}
+            aria-label={t('navigation.homeLabel', { name: APP_NAME })}
           >
             <img
               src={LOGO_SRC}
@@ -126,15 +139,13 @@ const Navbar: React.FC = () => {
                   className={navLinkClass(link.path)}
                   aria-current={isActiveLink(link.path) ? 'page' : undefined}
                 >
-                  <span className="hidden lg:inline">{link.name}</span>
+                  <span className="hidden lg:inline">{translatedNavLabel(link.path, link.name)}</span>
                   <span className="lg:hidden">
-                    {link.name === 'Mountain Villas'
-                      ? 'Villas'
-                      : link.name === 'Urban Apartments'
-                        ? 'Apts'
-                        : link.name === 'Safaris'
-                          ? 'Safari'
-                          : link.name}
+                    {link.path === '/mountain-villas'
+                      ? t('navigation.mountainVillas')
+                      : link.path === '/urban-apartments'
+                        ? t('navigation.urbanApartments')
+                        : translatedNavLabel(link.path, link.name)}
                   </span>
                 </Link>
               ))}
@@ -145,27 +156,27 @@ const Navbar: React.FC = () => {
           <div className="hidden md:flex items-center gap-1.5 lg:gap-2 shrink-0">
             <label className={`flex items-center gap-1 rounded-full px-2 py-2 text-[10px] font-bold uppercase tracking-wide ${scrolled ? 'text-gray-700 bg-gray-50' : 'text-white bg-white/10'}`}>
               <Coins size={14} aria-hidden="true" />
-              <span className="sr-only">Currency</span>
-              <select aria-label="Currency" value={currency} onChange={(event) => setCurrency(event.target.value as Currency)} className="bg-transparent outline-none cursor-pointer">
+              <span className="sr-only">{t('navigation.currency')}</span>
+              <select aria-label={t('navigation.currency')} value={currency} onChange={(event) => setCurrency(event.target.value as Currency)} className="bg-transparent outline-none cursor-pointer">
                 {(['KES', 'USD', 'EUR', 'GBP'] as Currency[]).map((option) => <option key={option} value={option} className="text-dark">{option}</option>)}
               </select>
             </label>
             <label className={`flex items-center gap-1 rounded-full px-2 py-2 text-[10px] font-bold uppercase tracking-wide ${scrolled ? 'text-gray-700 bg-gray-50' : 'text-white bg-white/10'}`}>
               <Globe2 size={14} aria-hidden="true" />
-              <span className="sr-only">Language</span>
-              <select aria-label="Language" value={language} onChange={(event) => setLanguage(event.target.value as Language)} className="bg-transparent outline-none cursor-pointer">
-                {GOOGLE_TRANSLATE_LANGUAGES.map((option) => <option key={option.code} value={option.label} className="text-dark">{option.label}</option>)}
+              <span className="sr-only">{t('navigation.language')}</span>
+              <select aria-label={t('navigation.language')} value={language} onChange={(event) => setLanguage(event.target.value as Language)} className="bg-transparent outline-none cursor-pointer">
+                {SUPPORTED_LANGUAGES.map((option) => <option key={option.code} value={option.code} className="text-dark">{t(`languages.${option.code}`)}</option>)}
               </select>
             </label>
             <button
               type="button"
               onClick={goToBooking}
               className="flex items-center gap-1.5 bg-primary hover:bg-[#c4492e] text-white px-3 lg:px-5 py-2 lg:py-2.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-md hover:shadow-lg transition-all active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:ring-offset-2"
-              aria-label="Book now"
+              aria-label={t('navigation.bookNow')}
             >
               <Calendar size={16} className="shrink-0" />
-              <span className="hidden sm:inline">Book</span>
-              <span className="hidden lg:inline"> Now</span>
+              <span className="hidden sm:inline">{t('navigation.book')}</span>
+              <span className="hidden lg:inline">{` ${t('navigation.now')}`}</span>
             </button>
           </div>
 
@@ -175,7 +186,7 @@ const Navbar: React.FC = () => {
               type="button"
               onClick={goToBooking}
               className="flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white shadow-md active:scale-95"
-              aria-label="Book now"
+              aria-label={t('navigation.bookNow')}
             >
               <Calendar size={18} />
             </button>
@@ -187,7 +198,7 @@ const Navbar: React.FC = () => {
               onClick={() => setIsOpen((o) => !o)}
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
-              aria-label={isOpen ? 'Close menu' : 'Open menu'}
+              aria-label={isOpen ? t('navigation.closeMenu') : t('navigation.openMenu')}
             >
               {isOpen ? <X size={24} className="text-primary" /> : <Menu size={24} />}
             </button>
@@ -213,7 +224,7 @@ const Navbar: React.FC = () => {
                 isActiveLink(link.path) ? 'bg-primary/10 text-primary' : 'text-gray-800 hover:bg-gray-50'
               }`}
             >
-              {link.name}
+              {translatedNavLabel(link.path, link.name)}
               <span className="text-gray-300">→</span>
             </Link>
           ))}
@@ -222,16 +233,16 @@ const Navbar: React.FC = () => {
             <div className="grid grid-cols-2 gap-2">
               <label className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-3 text-xs font-bold uppercase tracking-wide text-gray-700">
                 <Coins size={16} aria-hidden="true" />
-                <span className="sr-only">Currency</span>
-                <select aria-label="Currency" value={currency} onChange={(event) => setCurrency(event.target.value as Currency)} className="min-w-0 flex-1 bg-transparent outline-none">
+                <span className="sr-only">{t('navigation.currency')}</span>
+                <select aria-label={t('navigation.currency')} value={currency} onChange={(event) => setCurrency(event.target.value as Currency)} className="min-w-0 flex-1 bg-transparent outline-none">
                   {(['KES', 'USD', 'EUR', 'GBP'] as Currency[]).map((option) => <option key={option} value={option}>{option}</option>)}
                 </select>
               </label>
               <label className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-3 text-xs font-bold uppercase tracking-wide text-gray-700">
                 <Globe2 size={16} aria-hidden="true" />
-                <span className="sr-only">Language</span>
-                <select aria-label="Language" value={language} onChange={(event) => setLanguage(event.target.value as Language)} className="min-w-0 flex-1 bg-transparent outline-none">
-                  {GOOGLE_TRANSLATE_LANGUAGES.map((option) => <option key={option.code} value={option.label}>{option.label}</option>)}
+                <span className="sr-only">{t('navigation.language')}</span>
+                <select aria-label={t('navigation.language')} value={language} onChange={(event) => setLanguage(event.target.value as Language)} className="min-w-0 flex-1 bg-transparent outline-none">
+                  {SUPPORTED_LANGUAGES.map((option) => <option key={option.code} value={option.code}>{t(`languages.${option.code}`)}</option>)}
                 </select>
               </label>
             </div>
@@ -241,7 +252,7 @@ const Navbar: React.FC = () => {
               className="w-full flex items-center justify-center gap-2 py-4 rounded-xl bg-dark text-white font-bold uppercase tracking-wider text-sm"
             >
               <Calendar size={18} />
-              Book your stay
+              {t('navigation.bookYourStay')}
             </button>
           </div>
         </div>
