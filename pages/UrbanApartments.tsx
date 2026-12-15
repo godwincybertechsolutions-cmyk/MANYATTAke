@@ -15,12 +15,15 @@ const UrbanApartments: React.FC = () => {
   const navigate = useNavigate();
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState('All locations');
-  const locations = ['All locations', 'Upper Hill', 'Kilimani', 'Riverside', 'Westlands', 'Kileleshwa', 'Syokimau'];
+  const locations = ['All locations', 'Upper Hill', 'Kilimani', 'Riverside', 'Westlands', 'Kileleshwa'];
 
   const filteredApartments = useMemo(
-    () => selectedLocation === 'All locations'
-      ? URBAN_APARTMENTS
-      : URBAN_APARTMENTS.filter((apt) => apt.location === selectedLocation),
+    () => {
+      const matching = selectedLocation === 'All locations'
+        ? URBAN_APARTMENTS
+        : URBAN_APARTMENTS.filter((apt) => apt.location === selectedLocation);
+      return [...matching].sort((a, b) => a.name.localeCompare(b.name));
+    },
     [selectedLocation]
   );
 

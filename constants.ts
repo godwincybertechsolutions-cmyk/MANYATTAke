@@ -12,12 +12,8 @@ export const PROPERTY_SLUG_BY_FRONTEND_ID: Record<string, string> = {
   grand: 'mt-kenya-circuit',
   laurel: 'laurel-hill-suites',
   alba: 'alba-gardens',
-  'star-root': 'star-root-residency',
-  starroot: 'star-root-residency',
   'riverside-108': '108-riverside',
   riverside108: '108-riverside',
-  'apple-tree': 'Apple-tree',
-  appletree: 'Apple-tree',
 };
 
 export function resolvePropertySlug(frontendId: string): string {
@@ -66,21 +62,6 @@ export const ALBA_IMAGES = [
   "/assets/Alba Gardens Slideshow images/9D5A2076.webp"
 ];
 
-export const STAR_ROOT_IMAGES = [
-  "/assets/Kilimani, Nairobi/STAR ROOT RESIDENCY - 1 Bedroom/Star Root Residency Bathroom 1.jpg",
-  "/assets/Kilimani, Nairobi/STAR ROOT RESIDENCY - 1 Bedroom/Star Root Residency Bathroom.jpg",
-  "/assets/Kilimani, Nairobi/STAR ROOT RESIDENCY - 1 Bedroom/Star Root Residency Bedroom 1.jpg",
-  "/assets/Kilimani, Nairobi/STAR ROOT RESIDENCY - 1 Bedroom/Star Root Residency Bedroom 2.jpg",
-  "/assets/Kilimani, Nairobi/STAR ROOT RESIDENCY - 1 Bedroom/Star Root Residency Bedroom.jpg",
-  "/assets/Kilimani, Nairobi/STAR ROOT RESIDENCY - 1 Bedroom/Star Root Residency Entrance.jpg",
-  "/assets/Kilimani, Nairobi/STAR ROOT RESIDENCY - 1 Bedroom/Star Root Residency Gym.jpg",
-  "/assets/Kilimani, Nairobi/STAR ROOT RESIDENCY - 1 Bedroom/Star Root Residency Kid's Play Area.jpg",
-  "/assets/Kilimani, Nairobi/STAR ROOT RESIDENCY - 1 Bedroom/Star Root Residency Kitchen.jpg",
-  "/assets/Kilimani, Nairobi/STAR ROOT RESIDENCY - 1 Bedroom/Star Root Residency Living Room 1.jpg",
-  "/assets/Kilimani, Nairobi/STAR ROOT RESIDENCY - 1 Bedroom/Star Root Residency Office Area.jpg",
-  "/assets/Kilimani, Nairobi/STAR ROOT RESIDENCY - 1 Bedroom/Star Root Residency Pool Area.jpg"
-];
-
 export const RIVERSIDE_IMAGES = [
   "/assets/Riverside, Nairobi/108 Riverside Apartment/108 Riverside Apartment Pictures/108 Riverside Balcony .jpg",
   "/assets/Riverside, Nairobi/108 Riverside Apartment/108 Riverside Apartment Pictures/108 Riverside Bathroom .jpg",
@@ -94,21 +75,6 @@ export const RIVERSIDE_IMAGES = [
   "/assets/Riverside, Nairobi/108 Riverside Apartment/108 Riverside Apartment Pictures/108 Riverside Living room (2).jpg",
   "/assets/Riverside, Nairobi/108 Riverside Apartment/108 Riverside Apartment Pictures/108 Riverside Living Room (3).jpg",
   "/assets/Riverside, Nairobi/108 Riverside Apartment/108 Riverside Apartment Pictures/108 Riverside whole building.jpg"
-];
-
-export const APPLETREE_IMAGES = [
-  "/assets/Syokimau, Nairobi/Apple Tree/Apple Tree Bedroom 1.jpg",
-  "/assets/Syokimau, Nairobi/Apple Tree/Apple Tree Bedroom 2.jpg",
-  "/assets/Syokimau, Nairobi/Apple Tree/Apple Tree Bedroom 3.jpg",
-  "/assets/Syokimau, Nairobi/Apple Tree/Apple Tree Bedroom 5.jpg",
-  "/assets/Syokimau, Nairobi/Apple Tree/Apple Tree Bedroom 6.jpg",
-  "/assets/Syokimau, Nairobi/Apple Tree/Apple Tree Dining Area.jpg",
-  "/assets/Syokimau, Nairobi/Apple Tree/Apple Tree Kitchen.jpg",
-  "/assets/Syokimau, Nairobi/Apple Tree/Apple Tree Living Room 1.jpg",
-  "/assets/Syokimau, Nairobi/Apple Tree/Apple Tree Living Room 2.jpg",
-  "/assets/Syokimau, Nairobi/Apple Tree/Apple Tree Living Room 3.jpg",
-  "/assets/Syokimau, Nairobi/Apple Tree/Apple Tree Living Room 4.jpg",
-  "/assets/Syokimau, Nairobi/Apple Tree/Apple Tree Living Room.jpg"
 ];
 
 export const BURGURET_IMAGES = [
@@ -339,40 +305,6 @@ export const SAFARI_ITINERARIES: Itinerary[] = [
 
 export const URBAN_APARTMENTS = [
   {
-  id: "laurel",
-  name: "Laurel Hill Suites",
-  location: "Upper Hill",
-  bedrooms: 1,
-    salePrice: "Price on request",
-    rentLongTerm: "Price on request",
-    rentShortTerm: "Price on request",
-    image: "/assets/Laurel Hill Suites Hero/L6 Reception.jpg",
-    features: ["City View", "Rooftop Pool", "Gym Access"],
-    images: LAUREL_IMAGES
-  },
-  {
-  id: "alba",
-  name: "Alba Gardens",
-  location: "Kilimani",
-  bedrooms: 2,
-    rentLongTerm: "Price on request",
-    rentShortTerm: "Price on request",
-    image: "/assets/Alba Gardens Hero/A17 Reception.jpg",
-    features: ["Garden Terrace", "Double Parking", "Smart Home System"],
-    images: ALBA_IMAGES
-  },
-  {
-    id: "star-root",
-    name: "Star Root Residency",
-    location: "Kilimani",
-    bedrooms: 1,
-    rentLongTerm: "Price on request",
-    rentShortTerm: "Price on request",
-    image: "/assets/Kilimani, Nairobi/STAR ROOT RESIDENCY - 1 Bedroom/Star Root Residency Entrance.jpg",
-    features: ["Gym", "Pool Area", "Kid's Play Area"],
-    images: STAR_ROOT_IMAGES
-  },
-  {
     id: "riverside-108",
     name: "108 Riverside Apartment",
     location: "Riverside",
@@ -384,15 +316,27 @@ export const URBAN_APARTMENTS = [
     images: RIVERSIDE_IMAGES
   },
   {
-    id: "apple-tree",
-    name: "Apple Tree Living",
-    location: "Syokimau",
-    bedrooms: 6,
+    id: "alba",
+    name: "Alba Gardens",
+    location: "Kilimani",
+    bedrooms: 2,
     rentLongTerm: "Price on request",
     rentShortTerm: "Price on request",
-    image: "/assets/Syokimau, Nairobi/Apple Tree/Apple Tree Living Room 1.jpg",
-    features: ["Spacious Living Room", "Dining Area", "Large Kitchen"],
-    images: APPLETREE_IMAGES
+    image: "/assets/Alba Gardens Hero/A17 Reception.jpg",
+    features: ["Garden Terrace", "Double Parking", "Smart Home System"],
+    images: ALBA_IMAGES
+  },
+  {
+    id: "laurel",
+    name: "Laurel Hill Suites",
+    location: "Upper Hill",
+    bedrooms: 1,
+    salePrice: "Price on request",
+    rentLongTerm: "Price on request",
+    rentShortTerm: "Price on request",
+    image: "/assets/Laurel Hill Suites Hero/L6 Reception.jpg",
+    features: ["City View", "Rooftop Pool", "Gym Access"],
+    images: LAUREL_IMAGES
   }
 ];
 

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Play, Pause, Loader2 } from 'lucide-react';
 import { useFocusTrap, useBodyScroll, useEscapeKey } from '../hooks/useAccessibility';
+import { Z_INDEX } from '../tokens';
 
 interface ImageSlideshowModalProps {
     images: string[];
@@ -204,7 +205,8 @@ const ImageSlideshowModal: React.FC<ImageSlideshowModalProps> = ({ images, isOpe
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                className="fixed inset-0 z-50 flex items-center justify-center bg-black/98 backdrop-blur-sm p-4"
+                className="fixed inset-0 flex items-center justify-center bg-white/95 backdrop-blur-md p-4"
+                style={{ zIndex: Z_INDEX.modal }}
                 onClick={onClose}
                 role="dialog"
                 aria-modal="true"
@@ -216,7 +218,7 @@ const ImageSlideshowModal: React.FC<ImageSlideshowModalProps> = ({ images, isOpe
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                     onClick={onClose}
-                    className="absolute top-4 right-4 z-50 p-3 text-white/70 hover:text-white transition-colors hover:bg-white/10 rounded-full focus:outline-none focus:ring-2 focus:ring-white"
+                    className="absolute top-4 right-4 z-50 p-3 text-black bg-black/10 hover:text-white hover:bg-black border border-black/20 transition-colors rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-black"
                     title="Close (ESC)"
                     aria-label="Close gallery"
                 >
@@ -239,7 +241,7 @@ const ImageSlideshowModal: React.FC<ImageSlideshowModalProps> = ({ images, isOpe
                                 whileHover={{ scale: 1.1, x: -4 }}
                                 whileTap={{ scale: 0.9 }}
                                 onClick={prevImage}
-                                className="absolute left-2 md:-left-16 top-1/2 -translate-y-1/2 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-all z-20 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-white hidden md:flex"
+                                className="absolute left-3 xl:-left-16 top-1/2 -translate-y-1/2 p-3 bg-black hover:bg-black/85 text-white rounded-full transition-all z-20 shadow-lg focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 hidden md:flex"
                                 title="Previous (←)"
                                 aria-label="Previous image"
                             >
@@ -250,7 +252,7 @@ const ImageSlideshowModal: React.FC<ImageSlideshowModalProps> = ({ images, isOpe
                                 whileHover={{ scale: 1.1, x: 4 }}
                                 whileTap={{ scale: 0.9 }}
                                 onClick={nextImage}
-                                className="absolute right-2 md:-right-16 top-1/2 -translate-y-1/2 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-all z-20 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-white hidden md:flex"
+                                className="absolute right-3 xl:-right-16 top-1/2 -translate-y-1/2 p-3 bg-black hover:bg-black/85 text-white rounded-full transition-all z-20 shadow-lg focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 hidden md:flex"
                                 title="Next (→)"
                                 aria-label="Next image"
                             >
@@ -266,7 +268,7 @@ const ImageSlideshowModal: React.FC<ImageSlideshowModalProps> = ({ images, isOpe
                             <motion.div
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
-                                className="absolute top-4 z-10 flex items-center gap-2 text-white/70 text-sm"
+                                className="absolute top-4 z-10 flex items-center gap-2 bg-black/80 text-white px-3 py-1 rounded-full text-sm"
                             >
                                 <div className={`transform ${swipeOffset > 0 ? '' : 'rotate-180'}`}>
                                     <ChevronRight size={20} />
@@ -300,9 +302,9 @@ const ImageSlideshowModal: React.FC<ImageSlideshowModalProps> = ({ images, isOpe
                                         <motion.div
                                             initial={{ opacity: 0 }}
                                             animate={{ opacity: 1 }}
-                                            className="absolute inset-0 flex items-center justify-center bg-black/30"
+                                            className="absolute inset-0 flex items-center justify-center bg-white/60"
                                         >
-                                            <Loader2 className="w-12 h-12 text-white/70 animate-spin" />
+                                            <Loader2 className="w-12 h-12 text-black animate-spin" />
                                         </motion.div>
                                     )}
 
@@ -333,7 +335,7 @@ const ImageSlideshowModal: React.FC<ImageSlideshowModalProps> = ({ images, isOpe
                                             initial={{ opacity: 0, y: 10 }}
                                             animate={{ opacity: 1, y: 0 }}
                                             transition={{ delay: 0.2 }}
-                                            className="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs text-white/80"
+                                            className="absolute bottom-4 left-4 bg-black/80 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-medium text-white"
                                         >
                                             {currentIndex + 1} of {images.length}
                                         </motion.div>
@@ -350,7 +352,7 @@ const ImageSlideshowModal: React.FC<ImageSlideshowModalProps> = ({ images, isOpe
                                 transition={{ delay: 0.3 }}
                                 className="mt-4 text-center"
                             >
-                                <h3 className="text-xl font-medium text-white">{title}</h3>
+                                <h3 className="text-xl font-semibold text-black">{title}</h3>
                             </motion.div>
                         )}
 
@@ -362,9 +364,9 @@ const ImageSlideshowModal: React.FC<ImageSlideshowModalProps> = ({ images, isOpe
                             className="mt-6 w-full max-w-md space-y-4"
                         >
                             {/* Progress Bar */}
-                            <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                            <div className="w-full h-1.5 bg-black/15 rounded-full overflow-hidden">
                                 <motion.div
-                                    className="h-full bg-gradient-to-r from-cyan-500 to-blue-500"
+                                    className="h-full bg-black"
                                     initial={{ width: 0 }}
                                     animate={{ width: `${((currentIndex + 1) / images.length) * 100}%` }}
                                     transition={{ duration: 0.5, ease: "easeInOut" }}
@@ -372,17 +374,17 @@ const ImageSlideshowModal: React.FC<ImageSlideshowModalProps> = ({ images, isOpe
                             </div>
 
                             {/* Controls */}
-                            <div className="flex items-center justify-between px-2">
+                            <div className="flex items-center justify-between gap-3 px-2">
                                 {/* Dot Indicators */}
-                                <div className="flex gap-1.5">
+                                <div className="flex flex-wrap items-center gap-1.5">
                                     {images.map((_, idx) => (
                                         <button
                                             key={idx}
                                             onClick={() => setCurrentIndex(idx)}
                                             className={`rounded-full transition-all duration-300 ${
                                                 idx === currentIndex 
-                                                    ? 'w-8 h-2 bg-white' 
-                                                    : 'w-2 h-2 bg-white/30 hover:bg-white/50'
+                                                    ? 'w-8 h-2 bg-black' 
+                                                    : 'w-2 h-2 bg-black/30 hover:bg-black/60'
                                             }`}
                                             aria-label={`Go to image ${idx + 1}`}
                                         />
@@ -394,10 +396,10 @@ const ImageSlideshowModal: React.FC<ImageSlideshowModalProps> = ({ images, isOpe
                                     whileHover={{ scale: 1.05 }}
                                     whileTap={{ scale: 0.95 }}
                                     onClick={() => setIsAutoPlay(!isAutoPlay)}
-                                    className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                                    className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-black ${
                                         isAutoPlay
-                                            ? 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white'
-                                            : 'bg-white/10 text-white hover:bg-white/20'
+                                            ? 'bg-black text-white shadow-md'
+                                            : 'bg-black/10 text-black border border-black/20 hover:bg-black hover:text-white'
                                     }`}
                                 >
                                     {isAutoPlay ? (
@@ -420,19 +422,19 @@ const ImageSlideshowModal: React.FC<ImageSlideshowModalProps> = ({ images, isOpe
                             <div className="md:hidden mt-4 flex items-center justify-center gap-6">
                                 <button
                                     onClick={prevImage}
-                                    className="p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors"
+                                    className="p-3 bg-black hover:bg-black/85 text-white rounded-full transition-colors shadow-md"
                                     aria-label="Previous image"
                                 >
                                     <ChevronLeft size={24} />
                                 </button>
                                 
-                                <span className="text-white/70 text-sm">
+                                <span className="text-black font-medium text-sm">
                                     {currentIndex + 1} / {images.length}
                                 </span>
                                 
                                 <button
                                     onClick={nextImage}
-                                    className="p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors"
+                                    className="p-3 bg-black hover:bg-black/85 text-white rounded-full transition-colors shadow-md"
                                     aria-label="Next image"
                                 >
                                     <ChevronRight size={24} />
@@ -446,14 +448,14 @@ const ImageSlideshowModal: React.FC<ImageSlideshowModalProps> = ({ images, isOpe
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.6 }}
-                        className="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-white/40 text-xs font-light flex flex-col items-center gap-1"
+                        className="mt-4 text-black/75 text-xs font-medium flex flex-col items-center gap-1"
                     >
                         <div className="hidden md:flex items-center gap-2">
-                            <kbd className="px-2 py-1 bg-white/10 rounded">← →</kbd>
+                            <kbd className="px-2 py-1 bg-black/10 text-black border border-black/15 rounded font-medium">← →</kbd>
                             <span>Navigate</span>
-                            <kbd className="px-2 py-1 bg-white/10 rounded ml-2">Space</kbd>
+                            <kbd className="px-2 py-1 bg-black/10 text-black border border-black/15 rounded ml-2 font-medium">Space</kbd>
                             <span>Autoplay</span>
-                            <kbd className="px-2 py-1 bg-white/10 rounded ml-2">ESC</kbd>
+                            <kbd className="px-2 py-1 bg-black/10 text-black border border-black/15 rounded ml-2 font-medium">ESC</kbd>
                             <span>Close</span>
                         </div>
                         <div className="md:hidden text-center">
