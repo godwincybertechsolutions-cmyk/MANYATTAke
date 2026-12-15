@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { getLocalizedProperties, getPropertyById, getPropertyBySlug } from '../services/properties';
 import type { PropertyType } from '../types';
-import { usePreferences, GOOGLE_TRANSLATE_LANGUAGES } from '../context/PreferencesContext';
+import { usePreferences } from '../context/PreferencesContext';
 
 export function useProperties(type?: PropertyType) {
   const { language, currency } = usePreferences();
-  const langCode = GOOGLE_TRANSLATE_LANGUAGES.find((option) => option.label === language)?.code ?? 'en';
+  const langCode = language;
 
   return useQuery({
     queryKey: ['properties', type ?? 'all', langCode, currency],

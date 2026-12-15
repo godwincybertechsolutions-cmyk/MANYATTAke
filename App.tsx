@@ -1,4 +1,6 @@
 import React, { useEffect, Suspense } from 'react';
+import { useTranslation } from 'react-i18next';
+import './i18n';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/Navbar';
@@ -24,6 +26,8 @@ const ScrollToTop = () => {
 };
 
 const App: React.FC = () => {
+  const { t } = useTranslation();
+
   useEffect(() => {
     let cleanup: (() => void) | undefined;
     if (import.meta.env.DEV) {
@@ -54,7 +58,7 @@ const App: React.FC = () => {
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded"
           >
-            Skip to main content
+            {t('navigation.skipToContent')}
           </a>
           <div className="flex flex-col min-h-screen bg-white font-sans text-dark selection:bg-primary selection:text-white">
             <Navbar />
