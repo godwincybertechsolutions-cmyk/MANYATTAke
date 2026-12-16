@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { LogIn, UserPlus, Mail, Lock, User } from 'lucide-react';
@@ -9,6 +10,7 @@ import { getSupabaseErrorMessage } from '../utils/supabaseError';
 type AuthTab = 'signin' | 'signup';
 
 const Auth: React.FC = () => {
+  const { t } = useTranslation();
   const location = useLocation();
   const routeState = location.state as Record<string, unknown> | null;
   const tabFromState = routeState?.tab === 'signup' ? 'signup' : 'signin';
@@ -85,9 +87,9 @@ const Auth: React.FC = () => {
         style={{ fontFamily: TYPOGRAPHY.fontFamily.sans }}
       >
         <div className="text-center mb-8">
-          <h1 className="font-serif text-3xl text-dark mb-2">Welcome</h1>
+          <h1 className="font-serif text-3xl text-dark mb-2">{t('content.welcome')}</h1>
           <p className="text-gray-500 text-sm">
-            Sign in to book stays and manage your reservations.
+            {t('content.signInDescription')}
           </p>
         </div>
 
@@ -114,7 +116,7 @@ const Auth: React.FC = () => {
               transition: TRANSITIONS.base,
             }}
           >
-            <LogIn size={16} /> Sign In
+            <LogIn size={16} /> {t('content.signIn')}
           </button>
           <button
             type="button"
@@ -135,7 +137,7 @@ const Auth: React.FC = () => {
               transition: TRANSITIONS.base,
             }}
           >
-            <UserPlus size={16} /> Sign Up
+            <UserPlus size={16} /> {t('content.signUp')}
           </button>
         </div>
 
@@ -163,7 +165,7 @@ const Auth: React.FC = () => {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label htmlFor="firstName" className="text-xs font-bold uppercase text-gray-500 mb-1 block">
-                  First name
+                  {t('content.firstName')}
                 </label>
                 <div className="relative">
                   <User size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -180,7 +182,7 @@ const Auth: React.FC = () => {
               </div>
               <div>
                 <label htmlFor="lastName" className="text-xs font-bold uppercase text-gray-500 mb-1 block">
-                  Last name
+                  {t('content.lastName')}
                 </label>
                 <input
                   id="lastName"
@@ -219,7 +221,7 @@ const Auth: React.FC = () => {
 
           <div>
             <label htmlFor="password" className="text-xs font-bold uppercase text-gray-500 mb-1 block">
-              Password
+              {t('content.password')}
             </label>
             <div className="relative">
               <Lock
@@ -247,16 +249,16 @@ const Auth: React.FC = () => {
             style={{ backgroundColor: COLORS.primary }}
           >
             {submitting
-              ? 'Please wait…'
+              ? t('content.pleaseWait')
               : tab === 'signin'
-                ? 'Sign In'
-                : 'Create Account'}
+                ? t('content.signIn')
+                : t('content.createAccount')}
           </button>
         </form>
 
         <p className="mt-6 text-center text-sm text-gray-500">
           <Link to="/" className="text-primary hover:underline">
-            ← Back to home
+            {t('content.backHome')}
           </Link>
         </p>
       </div>

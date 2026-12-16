@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { Bed, Bath, Move, Check, Car, User, Camera, ArrowRight } from 'lucide-react';
 import { URBAN_APARTMENTS } from '../constants';
@@ -12,6 +13,7 @@ import AssetSlideshow from '../components/AssetSlideshow';
 import ImageSlideshowModal from '../components/ImageSlideshowModal';
 
 const UrbanApartments: React.FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState('All locations');
@@ -83,7 +85,7 @@ const UrbanApartments: React.FC = () => {
             transition={{ duration: 0.6 }}
             className="font-serif text-5xl md:text-6xl text-white mb-4"
           >
-            Nairobi Living
+            {t('content.nairobiLiving')}
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0 }}
@@ -91,7 +93,7 @@ const UrbanApartments: React.FC = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-white/90 text-lg tracking-wide uppercase"
           >
-            Sophistication in the City
+            {t('content.citySophistication')}
           </motion.p>
         </div>
       </div>
@@ -99,11 +101,11 @@ const UrbanApartments: React.FC = () => {
       {/* Comparison Section */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-6">
-          <SectionHeader title="Select Your Residence" />
+          <SectionHeader title={t('content.selectResidence')} />
 
           <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <label htmlFor="residence-location" className="text-sm font-semibold uppercase tracking-wider text-gray-600">
-              Filter by location
+              {t('content.filterLocation')}
             </label>
             <select
               id="residence-location"
@@ -144,14 +146,14 @@ const UrbanApartments: React.FC = () => {
                 <div className="p-8">
                   <h3 className="font-serif text-3xl font-semibold mb-4 text-dark">{apt.name}</h3>
                   <div className="flex items-center gap-6 text-gray-600 text-sm mb-6 font-medium">
-                    <span className="flex items-center gap-2 bg-gray-50 px-3 py-2 rounded-lg"><Bed size={18} className="text-primary" /> {apt.bedrooms} Bed</span>
+                    <span className="flex items-center gap-2 bg-gray-50 px-3 py-2 rounded-lg"><Bed size={18} className="text-primary" /> {apt.bedrooms} {t('content.bed')}</span>
                     <span className="flex items-center gap-2 bg-gray-50 px-3 py-2 rounded-lg"><Bath size={18} className="text-primary" /> 2 Bath</span>
                     <span className="flex items-center gap-2 bg-gray-50 px-3 py-2 rounded-lg"><Move size={18} className="text-primary" /> 120 sqm</span>
                   </div>
 
                   <div className="mb-6 rounded-xl border border-primary/20 bg-gradient-to-r from-primary/5 to-primary/10 p-5">
-                    <span className="block text-xs font-bold uppercase tracking-wider text-gray-500">Pricing</span>
-                    <span className="font-serif text-xl font-bold text-primary">Price on request</span>
+                    <span className="block text-xs font-bold uppercase tracking-wider text-gray-500">{t('content.pricing')}</span>
+                    <span className="font-serif text-xl font-bold text-primary">{t('content.priceOnRequest')}</span>
                   </div>
 
                   {/* Features */}
@@ -181,7 +183,7 @@ const UrbanApartments: React.FC = () => {
                       onClick={() => openGallery(apartmentImages, apt.name)}
                       type="button"
                     >
-                      <Camera size={16} /> View Gallery
+                      <Camera size={16} /> {t('content.viewGallery')}
                     </motion.button>
                     <motion.button
                       whileHover={{ scale: 1.05 }}
@@ -190,7 +192,7 @@ const UrbanApartments: React.FC = () => {
                       onClick={() => bookApartment(apt.id, apt.name)}
                       type="button"
                     >
-                      Book Stay <ArrowRight size={16} />
+                      {t('navigation.bookYourStay')} <ArrowRight size={16} />
                     </motion.button>
                   </div>
                 </div>
@@ -204,13 +206,13 @@ const UrbanApartments: React.FC = () => {
       {/* Services */}
       <section className="py-20 bg-gradient-to-b from-stone-50 to-white">
         <div className="container mx-auto px-6">
-          <SectionHeader title="Concierge Services" subtitle="City Experiences" />
+          <SectionHeader title={t('content.conciergeServices')} subtitle={t('content.cityExperiences')} />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { icon: Car, title: "Chauffeur Services", desc: "Airport transfers and daily city navigation in luxury comfort." },
-              { icon: User, title: "Private Guides", desc: "Discover the hidden gems of Nairobi with our local experts." },
-              { icon: Bed, title: "Premium Housekeeping", desc: "Daily cleaning and maintenance keeping your space perfect." }
+              { icon: Car, title: t('content.chauffeurServices'), desc: t('content.chauffeurDescription') },
+              { icon: User, title: t('content.privateGuides'), desc: t('content.guidesDescription') },
+              { icon: Bed, title: t('content.premiumHousekeeping'), desc: t('content.housekeepingDescription') }
             ].map((service, idx) => {
               const Icon = service.icon;
               return (

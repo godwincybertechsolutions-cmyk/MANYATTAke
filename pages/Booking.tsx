@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Calendar, Users, MapPin, Loader2, User, Mail, Phone, MessageCircle, CheckCircle2 } from 'lucide-react';
@@ -30,6 +31,7 @@ const propertyFilters = [
 ] as const;
 
 const Booking: React.FC = () => {
+  const { t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
   const navState = (location.state as BookingLocationState | null) ?? null;
@@ -248,9 +250,9 @@ const Booking: React.FC = () => {
             </div>
 
             <div>
-              <h2 className="font-serif text-3xl text-dark mb-2">Request Ready to Send!</h2>
+              <h2 className="font-serif text-3xl text-dark mb-2">{t('content.bookingSent')}</h2>
               <p className="text-gray-600 text-sm leading-relaxed">
-                We opened WhatsApp with your booking details formatted. If WhatsApp didn't open automatically, use any of the buttons below to reach our concierges directly via WhatsApp or Email.
+                {t('content.bookingSentDescription')}
               </p>
             </div>
 
@@ -296,7 +298,7 @@ const Booking: React.FC = () => {
               }}
               className="text-xs text-gray-500 hover:text-primary underline font-medium pt-2 block mx-auto"
             >
-              Modify Booking Details
+              {t('content.modifyBooking')}
             </button>
           </div>
         </div>
@@ -317,16 +319,16 @@ const Booking: React.FC = () => {
             className="text-xs font-bold uppercase tracking-[0.3em] mb-2 block"
             style={{ color: COLORS.primary }}
           >
-            Direct Reservations
+            {t('content.directReservations')}
           </span>
           <h1
             className="font-serif text-4xl md:text-5xl text-dark"
             style={{ fontFamily: TYPOGRAPHY.fontFamily.serif }}
           >
-            Complete your booking request
+            {t('content.completeBooking')}
           </h1>
           <p className="text-sm text-gray-500 mt-2 max-w-md mx-auto">
-            No registration required. Submit your request directly to our company WhatsApp and Email.
+            {t('content.bookingDescription')}
           </p>
         </header>
 
@@ -334,7 +336,7 @@ const Booking: React.FC = () => {
           {loadingProduct ? (
             <div className="flex justify-center py-12 text-gray-500">
               <Loader2 className="animate-spin mr-2" size={24} />
-              Loading listing…
+              {t('content.loadingListing')}
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
@@ -343,7 +345,7 @@ const Booking: React.FC = () => {
                 <MapPin size={18} className="text-primary shrink-0 mt-1" />
                 <div>
                   <span className="font-serif text-xl block">
-                    {property?.name ?? navState?.name ?? 'Select a listing'}
+                    {property?.name ?? navState?.name ?? t('content.selectListing')}
                   </span>
                   {property?.location && (
                     <span className="text-sm text-gray-500">{property.location}</span>
@@ -353,7 +355,7 @@ const Booking: React.FC = () => {
 
               {!property && filteredCatalog.length > 0 && (
                 <p className="text-sm text-amber-700 bg-amber-50 px-4 py-3 rounded-lg">
-                  Choose a listing below, or return to a property page to pre-select one.
+                  {t('content.chooseListing')}
                 </p>
               )}
 
@@ -370,7 +372,7 @@ const Booking: React.FC = () => {
                         : 'bg-gray-100 text-gray-600'
                     }`}
                   >
-                    {label}
+                    {label === 'All' ? t('content.all') : t(`navigation.${value === 'mountain' ? 'mountainVillas' : value === 'urban' ? 'urbanApartments' : 'safaris'}`)}
                   </button>
                 ))}
               </div>
@@ -378,7 +380,7 @@ const Booking: React.FC = () => {
               {/* Property Select */}
               <div>
                 <label htmlFor="listing-select" className="text-xs font-bold uppercase text-gray-500 mb-1 block">
-                  Listing
+                  {t('content.selectListing')}
                 </label>
                 <select
                   id="listing-select"
@@ -386,7 +388,7 @@ const Booking: React.FC = () => {
                   value={property?.id ?? ''}
                   onChange={(e) => handleSelectProperty(e.target.value)}
                 >
-                  <option value="">Select a listing…</option>
+                  <option value="">{t('content.selectListing')}…</option>
                   {filteredCatalog.map((p) => (
                     <option key={p.id} value={p.id}>
                       {p.name} — {p.currency} {Number(p.price_per_night).toLocaleString()}
@@ -399,12 +401,12 @@ const Booking: React.FC = () => {
               {/* Guest Details Section */}
               <div className="pt-2 border-t border-gray-100 space-y-4">
                 <span className="text-xs font-bold uppercase tracking-widest text-primary block">
-                  Guest Information
+                  {t('content.guestInformation')}
                 </span>
                 
                 <div>
                   <label htmlFor="guest-name" className="text-xs font-bold uppercase text-gray-500 mb-1 block">
-                    Full Name *
+                    {t('content.fullName')} *
                   </label>
                   <div className="relative">
                     <User size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -423,7 +425,7 @@ const Booking: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="guest-email" className="text-xs font-bold uppercase text-gray-500 mb-1 block">
-                      Email Address *
+                      {t('content.email')} *
                     </label>
                     <div className="relative">
                       <Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -441,7 +443,7 @@ const Booking: React.FC = () => {
 
                   <div>
                     <label htmlFor="guest-phone" className="text-xs font-bold uppercase text-gray-500 mb-1 block">
-                      Phone / WhatsApp Number *
+                      {t('content.phoneNumber')} *
                     </label>
                     <div className="relative">
                       <Phone size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -463,7 +465,7 @@ const Booking: React.FC = () => {
               <div className="pt-2 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="check-in" className="text-xs font-bold uppercase text-gray-500 mb-1 block">
-                    Check in *
+                    {t('content.checkIn')} *
                   </label>
                   <div className="relative">
                     <Calendar size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-primary" />
@@ -480,7 +482,7 @@ const Booking: React.FC = () => {
                 </div>
                 <div>
                   <label htmlFor="check-out" className="text-xs font-bold uppercase text-gray-500 mb-1 block">
-                    Check out *
+                    {t('content.checkOut')} *
                   </label>
                   <div className="relative">
                     <Calendar size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-primary" />
@@ -500,7 +502,7 @@ const Booking: React.FC = () => {
               {/* Guests */}
               <div>
                 <label htmlFor="guests" className="text-xs font-bold uppercase text-gray-500 mb-1 block">
-                  Number of Guests
+                  {t('content.numberGuests')}
                 </label>
                 <div className="relative">
                   <Users size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-primary" />
@@ -537,7 +539,7 @@ const Booking: React.FC = () => {
                   className="rounded-xl px-5 py-4 flex justify-between items-center"
                   style={{ backgroundColor: COLORS.primaryBg }}
                 >
-                  <span className="text-sm font-medium text-gray-600">Estimated total</span>
+                  <span className="text-sm font-medium text-gray-600">{t('content.estimatedTotal')}</span>
                   <span className="font-serif text-2xl text-dark">
                     {formatPrice(estimatedTotal, property.currency)}
                   </span>
@@ -561,7 +563,7 @@ const Booking: React.FC = () => {
                 className={`w-full py-4 rounded-full font-bold uppercase tracking-widest text-white flex items-center justify-center gap-2 disabled:opacity-50 ${COMPONENT_STYLES.button.primary}`}
               >
                 <MessageCircle size={20} />
-                <span>Submit Booking via WhatsApp & Email</span>
+                <span>{t('content.submitBooking')}</span>
               </button>
             </form>
           )}
