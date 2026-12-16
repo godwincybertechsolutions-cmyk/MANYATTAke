@@ -2,11 +2,16 @@ import React, { createContext, useContext, useEffect, useMemo, useState } from '
 import i18n from '../i18n';
 
 export type Currency = 'KES' | 'USD' | 'EUR' | 'GBP';
-export type Language = 'en' | 'sw';
+export type Language = 'en' | 'sw' | 'es' | 'fr' | 'it' | 'de' | 'pl';
 
 export const SUPPORTED_LANGUAGES: Array<{ label: string; code: Language }> = [
   { label: 'English', code: 'en' },
   { label: 'Kiswahili', code: 'sw' },
+  { label: 'Español', code: 'es' },
+  { label: 'Français', code: 'fr' },
+  { label: 'Italiano', code: 'it' },
+  { label: 'Deutsch', code: 'de' },
+  { label: 'Polski', code: 'pl' },
 ];
 
 const currencyRates: Record<Currency, number> = {
@@ -42,7 +47,10 @@ export const PreferencesProvider: React.FC<{ children: React.ReactNode }> = ({ c
     if (storedCurrency && storedCurrency in currencyRates) setCurrency(storedCurrency);
 
     const syncLanguage = (nextLanguage: string) => {
-      setLanguageState(nextLanguage.startsWith('sw') ? 'sw' : 'en');
+      const languageCode = nextLanguage.split('-')[0] as Language;
+      const supportedLanguage = SUPPORTED_LANGUAGES.some(({ code }) => code === languageCode) ? languageCode : 'en';
+      setLanguageState(supportedLanguage);
+      document.documentElement.lang = supportedLanguage;
     };
     i18n.on('languageChanged', syncLanguage);
     syncLanguage(i18n.resolvedLanguage ?? i18n.language);

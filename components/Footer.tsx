@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { FaFacebookF, FaInstagram, FaTiktok } from 'react-icons/fa';
 import { APP_NAME, CONTACT_PHONE, CONTACT_PHONE_DISPLAY, CONTACT_EMAIL } from '../constants';
@@ -7,6 +8,7 @@ import OptimizedImage from './OptimizedImage';
 import { Link } from 'react-router-dom';
 
 const Footer: React.FC = () => {
+  const { t } = useTranslation();
   return (
     <footer className="bg-dark text-white pt-20 pb-10 border-t border-gray-700" style={{ color: COLORS.white }} role="contentinfo">
       <div className="container mx-auto px-4 sm:px-6">
@@ -28,7 +30,7 @@ const Footer: React.FC = () => {
                 <span className="font-serif text-2xl font-bold hidden sm:block">By Manyatta Tabasamu</span>
               </Link>
             <p className="text-gray-400 text-sm leading-relaxed">
-              With a focus on quality, uniqueness, and a homey atmosphere, New Manyatta seeks to enrich the overall guest experience while showcasing the beauty of this dynamic country.
+              {t('content.footerDescription')}
             </p>
             <div className="flex space-x-4" role="list" aria-label="Social media links">
               <a href="https://www.tiktok.com/@newmanyatta_ke" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded-lg p-1" aria-label="Follow @newmanyatta_ke on TikTok" role="listitem">
@@ -42,18 +44,18 @@ const Footer: React.FC = () => {
 
           {/* Quick Links */}
           <nav aria-label="Explore properties">
-            <h4 className="font-serif text-lg mb-6 text-primary">Explore</h4>
+            <h4 className="font-serif text-lg mb-6 text-primary">{t('content.explore')}</h4>
             <ul className="space-y-3 text-sm text-gray-400">
-              <li><Link to="/mountain-villas" className="hover:text-white transition-colors duration-200 hover:translate-x-1 focus:outline-none focus:ring-2 focus:ring-primary rounded px-1">Mountain Villas</Link></li>
-              <li><Link to="/urban-apartments" className="hover:text-white transition-colors duration-200 hover:translate-x-1 focus:outline-none focus:ring-2 focus:ring-primary rounded px-1">Urban Living</Link></li>
-              <li><Link to="/safaris" className="hover:text-white transition-colors duration-200 hover:translate-x-1 focus:outline-none focus:ring-2 focus:ring-primary rounded px-1">Safari Experiences</Link></li>
-              <li><Link to="/others" className="hover:text-white transition-colors duration-200 hover:translate-x-1 focus:outline-none focus:ring-2 focus:ring-primary rounded px-1">Our Story</Link></li>
+              <li><Link to="/mountain-villas" className="hover:text-white transition-colors duration-200 hover:translate-x-1 focus:outline-none focus:ring-2 focus:ring-primary rounded px-1">{t('navigation.mountainVillas')}</Link></li>
+              <li><Link to="/urban-apartments" className="hover:text-white transition-colors duration-200 hover:translate-x-1 focus:outline-none focus:ring-2 focus:ring-primary rounded px-1">{t('content.urbanLiving')}</Link></li>
+              <li><Link to="/safaris" className="hover:text-white transition-colors duration-200 hover:translate-x-1 focus:outline-none focus:ring-2 focus:ring-primary rounded px-1">{t('content.safariExperiences')}</Link></li>
+              <li><Link to="/others" className="hover:text-white transition-colors duration-200 hover:translate-x-1 focus:outline-none focus:ring-2 focus:ring-primary rounded px-1">{t('content.ourStory')}</Link></li>
             </ul>
           </nav>
 
           {/* Contact */}
           <div>
-            <h4 className="font-serif text-lg mb-6 text-primary">Contact Us</h4>
+            <h4 className="font-serif text-lg mb-6 text-primary">{t('content.contactUs')}</h4>
             <address className="not-italic text-sm text-gray-400 space-y-4">
               <p className="flex items-start gap-3">
                 <MapPin size={18} className="mt-1 flex-shrink-0" aria-hidden="true" />
@@ -77,14 +79,14 @@ const Footer: React.FC = () => {
 
           {/* Newsletter */}
           <div>
-            <h4 className="font-serif text-lg mb-6 text-primary">Newsletter</h4>
-            <p className="text-gray-400 text-sm mb-4">Subscribe for exclusive offers and safari tales.</p>
+            <h4 className="font-serif text-lg mb-6 text-primary">{t('content.newsletter')}</h4>
+            <p className="text-gray-400 text-sm mb-4">{t('content.subscribeMessage')}</p>
             <form className="flex flex-col gap-2" aria-label="Newsletter subscription">
               <label htmlFor="newsletter-email" className="sr-only">Email address</label>
               <input 
                 id="newsletter-email"
                 type="email" 
-                placeholder="Your email address" 
+                placeholder={t('content.yourEmail')}
                 className="bg-gray-800 border border-gray-700 text-white px-4 py-3 rounded focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary transition-colors text-sm"
                 aria-label="Email address for newsletter"
               />
@@ -92,26 +94,26 @@ const Footer: React.FC = () => {
                 type="submit"
                 className="bg-primary hover:bg-[#c4492e] text-white py-3 rounded text-sm font-medium tracking-wide transition-colors uppercase focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-dark focus:ring-primary"
               >
-                Subscribe
+                {t('content.subscribe')}
               </button>
             </form>
           </div>
         </div>
 
         <div className="pt-8 text-center text-gray-600 text-xs flex flex-col md:flex-row justify-between items-center">
-          <p>&copy; {new Date().getFullYear()} {APP_NAME}. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} {APP_NAME}. {t('content.allRightsReserved')}</p>
           <nav className="flex space-x-6 mt-4 md:mt-0" aria-label="Legal links">
             <a 
               href="/" 
               className="hover:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary rounded px-2 py-1"
             >
-              Privacy Policy
+              {t('content.privacyPolicy')}
             </a>
             <a 
               href="/" 
               className="hover:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary rounded px-2 py-1"
             >
-              Terms of Service
+              {t('content.termsOfService')}
             </a>
           </nav>
         </div>

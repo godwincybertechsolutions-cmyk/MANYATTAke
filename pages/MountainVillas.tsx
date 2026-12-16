@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { MapPin, Check, Camera } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -30,6 +31,7 @@ const VILLAS = [
 ];
 
 const MountainVillas: React.FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -82,9 +84,9 @@ const MountainVillas: React.FC = () => {
         />
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/20 text-center">
           <div className="max-w-4xl px-5 sm:px-6">
-            <h1 className="font-serif text-5xl text-white mb-4 md:text-6xl">Mountain Villas</h1>
+            <h1 className="font-serif text-5xl text-white mb-4 md:text-6xl">{t('content.mountainTitle')}</h1>
             <p className="text-white/90 text-lg tracking-wide uppercase">
-              Experience the serenity of Mt. Kenya in our exclusive villas.
+              {t('content.mountainSubtitle')}
             </p>
           </div>
         </div>
@@ -106,7 +108,7 @@ const MountainVillas: React.FC = () => {
 
                 {/* Text Content */}
                 <div className="w-full md:w-1/2">
-                  <span className="text-primary font-bold uppercase tracking-widest text-xs mb-4 block">Exclusive Villa</span>
+                  <span className="text-primary font-bold uppercase tracking-widest text-xs mb-4 block">{t('content.exclusiveVilla')}</span>
                   <h2 className="font-serif text-4xl mb-6 text-dark">{villa.details.title}</h2>
                   <div className="flex items-center gap-2 text-primary font-medium mb-6">
                     <MapPin size={20} />
@@ -118,19 +120,19 @@ const MountainVillas: React.FC = () => {
                   </p>
 
                   <div className="p-7 bg-gradient-to-br from-primary/5 via-primary/3 to-transparent rounded-2xl border border-primary/20 shadow-sm mb-8 hover:border-primary/40 transition-colors">
-                    <h4 className="font-serif text-xl mb-4 text-dark">Villa Highlights</h4>
+                    <h4 className="font-serif text-xl mb-4 text-dark">{t('content.villaHighlights')}</h4>
                     <ul className="space-y-3">
                       <li className="flex items-start gap-3 text-sm text-gray-600">
                         <Check className="text-primary shrink-0 mt-0.5" size={16} />
-                        <span><strong>Living:</strong> {villa.details.offers.living[0]}</span>
+                        <span><strong>{t('content.living')}</strong> {villa.details.offers.living[0]}</span>
                       </li>
                       <li className="flex items-start gap-3 text-sm text-gray-600">
                         <Check className="text-primary shrink-0 mt-0.5" size={16} />
-                        <span><strong>Bedrooms:</strong> {villa.details.offers.bedrooms}</span>
+                        <span><strong>{t('content.bedrooms')}</strong> {villa.details.offers.bedrooms}</span>
                       </li>
                       <li className="flex items-start gap-3 text-sm text-gray-600">
                         <Check className="text-primary shrink-0 mt-0.5" size={16} />
-                        <span><strong>Kitchen:</strong> {villa.details.offers.kitchen}</span>
+                        <span><strong>{t('content.kitchen')}</strong> {villa.details.offers.kitchen}</span>
                       </li>
                     </ul>
                   </div>
@@ -140,13 +142,13 @@ const MountainVillas: React.FC = () => {
                       onClick={() => openGallery(villa.images, villa.details.title)}
                       className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-dark px-5 py-3 text-sm font-medium uppercase tracking-widest text-dark shadow-sm transition-all duration-300 hover:bg-dark hover:text-white hover:shadow-md active:scale-95 sm:w-auto"
                     >
-                      <Camera size={18} /> View Gallery
+                      <Camera size={18} /> {t('content.viewGallery')}
                     </button>
                     <button
                       onClick={() => reserveVilla(villa.id, villa.details.title)}
                       className="min-h-12 w-full rounded-full bg-primary px-5 py-3 text-sm font-medium uppercase tracking-widest text-white shadow-md transition-all duration-300 hover:bg-[#c4492e] hover:shadow-lg active:scale-95 sm:w-auto"
                     >
-                      Reserve Now
+                      {t('content.reserveNow')}
                     </button>
                   </div>
                 </div>

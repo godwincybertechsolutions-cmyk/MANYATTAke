@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { Link, useNavigate } from 'react-router-dom';
 import { CheckCircle2, LoaderCircle, XCircle } from 'lucide-react';
@@ -6,6 +7,7 @@ import { supabase } from '../services/supabase';
 import { COLORS, COMPONENT_STYLES } from '../tokens';
 
 const AuthConfirm: React.FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading');
   const [message, setMessage] = useState('Confirming your email address…');
@@ -77,12 +79,12 @@ const AuthConfirm: React.FC = () => {
         {status === 'success' && <CheckCircle2 className="mx-auto mb-5" size={44} style={{ color: COLORS.success }} />}
         {status === 'error' && <XCircle className="mx-auto mb-5" size={44} style={{ color: COLORS.error }} />}
         <h1 className="font-serif text-3xl text-dark mb-3">
-          {status === 'loading' ? 'Confirming your email' : status === 'success' ? 'Email confirmed' : 'Confirmation failed'}
+          {status === 'loading' ? t('content.confirmEmail') : status === 'success' ? t('content.emailConfirmed') : t('content.confirmationFailed')}
         </h1>
         <p className="text-gray-500 leading-relaxed">{message}</p>
         {status === 'error' && (
           <Link to="/auth" className="inline-block mt-6 rounded-full px-6 py-3 text-sm font-bold uppercase tracking-wider text-white" style={{ backgroundColor: COLORS.primary }}>
-            Return to sign in
+            {t('content.returnToSignIn')
           </Link>
         )}
       </div>

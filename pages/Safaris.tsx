@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { Map, Clock, Compass, ChevronDown, ChevronUp, MapPin, BedDouble } from 'lucide-react';
 import { SAFARI_ITINERARIES } from '../constants';
@@ -10,6 +11,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import type { BookingLocationState } from '../types';
 import { resolvePropertySlug } from '../constants';
 const Safaris: React.FC = () => {
+  const { t } = useTranslation();
   const [expandedItinerary, setExpandedItinerary] = useState<string | null>(null);
   const navigate = useNavigate();
   const location = useLocation();
@@ -51,7 +53,7 @@ const Safaris: React.FC = () => {
         />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
           <h1 className="font-serif text-5xl md:text-7xl text-white max-w-4xl leading-tight">
-            Your Journey <br /> <span className="italic">Our Story</span>
+            {t('content.safarisTitle')} <br /> <span className="italic">{t('content.safarisStory')}</span>
           </h1>
         </div>
       </div>
@@ -60,9 +62,7 @@ const Safaris: React.FC = () => {
       <section className="py-20 bg-white">
         <div className="container mx-auto px-6 max-w-4xl text-center">
           <p className="font-serif text-2xl md:text-3xl text-dark leading-relaxed">
-            With over 25 years of expertise in Safaris, we have mastered the art of curating fun
-exceptional journey experiences. Our deep-rooted knowledge and passion for Kenya's
-landscapes, wildlife, and cultures ensure that every adventure is enriching and unforgettable.
+            {t('content.safariIntro')}
           </p>
         </div>
       </section>
@@ -70,7 +70,7 @@ landscapes, wildlife, and cultures ensure that every adventure is enriching and 
       {/* Interactive Itineraries */}
       <section className="py-20 bg-stone-100">
         <div className="container mx-auto px-6">
-          <SectionHeader title="Curated Itineraries" />
+          <SectionHeader title={t('content.curatedItineraries')} />
 
           <div className="grid gap-12">
             {SAFARI_ITINERARIES.map((itinerary) => (
@@ -95,7 +95,7 @@ landscapes, wildlife, and cultures ensure that every adventure is enriching and 
                     >
                       <OptimizedImage
                         src={itinerary.image}
-                        alt={itinerary.title}
+                        alt={t(`content.tour_${itinerary.id.replace(/-/g, '_')}_title`, { defaultValue: itinerary.title })}
                         className=""
                         fill
                         objectFit="cover"
@@ -103,16 +103,16 @@ landscapes, wildlife, and cultures ensure that every adventure is enriching and 
                     </GlareHover>
                     <div className="absolute top-4 left-4 bg-white/90 backdrop-blur px-4 py-2 rounded-full flex items-center gap-2 shadow-sm">
                       <Clock size={14} className="text-primary" />
-                      <span className="text-xs font-bold uppercase tracking-wide">{itinerary.duration}</span>
+                      <span className="text-xs font-bold uppercase tracking-wide">{t(`content.tour_${itinerary.id.replace(/-/g, '_')}_duration`, { defaultValue: itinerary.duration })}</span>
                     </div>
                   </div>
 
                   {/* Summary Section */}
                   <div className="w-full md:w-3/5 p-8 md:p-10 flex flex-col justify-center">
                     <div className="flex justify-between items-start mb-4">
-                      <h3 className="font-serif text-3xl text-dark">{itinerary.title}</h3>
+                      <h3 className="font-serif text-3xl text-dark">{t(`content.tour_${itinerary.id.replace(/-/g, '_')}_title`, { defaultValue: itinerary.title })}</h3>
                       <span className="bg-orange-50 text-primary px-4 py-2 rounded-lg font-bold text-sm">
-                        Price on request
+                        {t('content.priceOnRequest')}
                       </span>
                     </div>
 
@@ -125,7 +125,7 @@ landscapes, wildlife, and cultures ensure that every adventure is enriching and 
                     </div>
 
                     <p className="text-gray-600 mb-8 leading-relaxed">
-                      {itinerary.description}
+                      {t(`content.tour_${itinerary.id.replace(/-/g, '_')}_description`, { defaultValue: itinerary.description })}
                     </p>
 
                     <div className="flex gap-4">
@@ -136,14 +136,14 @@ landscapes, wildlife, and cultures ensure that every adventure is enriching and 
                           : 'border border-primary text-primary hover:bg-primary/10 hover:shadow-md'
                           }`}
                       >
-                        {expandedItinerary === itinerary.id ? 'Close Itinerary' : 'View Day-by-Day'}
+                        {expandedItinerary === itinerary.id ? t('content.closeItinerary') : t('content.viewDayByDay')}
                         {expandedItinerary === itinerary.id ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                       </button>
                       <button
                         className="flex-1 bg-primary hover:bg-[#c4492e] text-white px-6 py-3 rounded-lg text-sm font-medium transition-all uppercase tracking-wide shadow-md hover:shadow-lg active:scale-95"
-                        onClick={() => bookSafari(itinerary.id, itinerary.title)}
+                        onClick={() => bookSafari(itinerary.id, t(`content.tour_${itinerary.id.replace(/-/g, '_')}_title`, { defaultValue: itinerary.title }))}
                       >
-                        Book Now
+                        {t('navigation.bookNow')}
                       </button>
                     </div>
                   </div>
@@ -164,8 +164,8 @@ landscapes, wildlife, and cultures ensure that every adventure is enriching and 
                           <div className="mb-8 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
                             <div className="flex flex-col gap-3 border-b border-gray-200 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
                               <div>
-                                <h4 className="font-serif text-xl text-dark">Full Itinerary PDF</h4>
-                                <p className="mt-1 text-sm text-gray-500">Review the complete {itinerary.title} itinerary.</p>
+                                <h4 className="font-serif text-xl text-dark">{t('content.fullItinerary')}</h4>
+                                <p className="mt-1 text-sm text-gray-500">{t('content.reviewItinerary', { title: t(`content.tour_${itinerary.id.replace(/-/g, '_')}_title`, { defaultValue: itinerary.title }) })}</p>
                               </div>
                               <a
                                 href={itinerary.itineraryPdf}
@@ -173,12 +173,12 @@ landscapes, wildlife, and cultures ensure that every adventure is enriching and 
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-primary/85 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
                               >
-                                Open PDF
+                                {t('content.openPdf')}
                               </a>
                             </div>
                             <iframe
                               src={`${itinerary.itineraryPdf}#view=FitH`}
-                              title={`${itinerary.title} full itinerary PDF`}
+                              title={`${t(`content.tour_${itinerary.id.replace(/-/g, '_')}_title`, { defaultValue: itinerary.title })} ${t('content.fullItinerary')}`}
                               className="h-[55vh] min-h-[420px] w-full bg-stone-50 sm:h-[620px]"
                             />
                           </div>
@@ -210,12 +210,12 @@ landscapes, wildlife, and cultures ensure that every adventure is enriching and 
             </div>
 
             <Map size={48} className="text-primary mb-6 relative z-10" />
-            <h2 className="font-serif text-3xl mb-4 relative z-10">Interactive Safari Map</h2>
+            <h2 className="font-serif text-3xl mb-4 relative z-10">{t('content.safariMap')}</h2>
             <p className="text-gray-400 max-w-lg mx-auto mb-8 relative z-10">
               Visualize your journey from the highlands to the plains. See how our properties connect to key wildlife corridors.
             </p>
             <div className="relative z-10 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-white backdrop-blur-sm">
-              Coming Soon
+              {t('content.comingSoon')}
             </div>
           </div>
         </div>
@@ -225,12 +225,12 @@ landscapes, wildlife, and cultures ensure that every adventure is enriching and 
       <section className="py-20 bg-primary text-white text-center">
         <div className="container mx-auto px-6">
           <Compass size={48} className="mx-auto mb-6 text-white/80" />
-          <h2 className="font-serif text-4xl mb-6">Create Your Own Path</h2>
+          <h2 className="font-serif text-4xl mb-6">{t('content.createYourPath')}</h2>
           <p className="text-white/90 text-lg mb-8 max-w-2xl mx-auto">
-            Want to combine a beach holiday with a mountain trek? Or a city tour with a game drive? Our concierge team builds bespoke itineraries.
+            {t('content.customizeDescription')}
           </p>
           <div className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-white backdrop-blur-sm">
-            Customize Your Safari · Coming Soon
+            {t('content.customizeSafari')}
           </div>
         </div>
       </section>

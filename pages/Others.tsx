@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { Coffee, Heart, ArrowRight, ShoppingBag, Droplets, BookOpen } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -10,6 +11,7 @@ import { COFFEE_PRODUCTS, CSR_PROJECTS, BLOG_POSTS, CONCIERGE_1_WHATSAPP } from 
 import { usePreferences } from '../context/PreferencesContext';
 
 const Others: React.FC = () => {
+  const { t } = useTranslation();
   const [selectedStory, setSelectedStory] = useState<number | null>(null);
   const [selectedReport, setSelectedReport] = useState<number | null>(null);
   const { formatPrice } = usePreferences();
@@ -43,7 +45,7 @@ const Others: React.FC = () => {
           transition={{ duration: 0.6 }}
           className="absolute inset-0 flex flex-col items-center justify-center text-center p-6"
         >
-           <h1 className="font-serif text-5xl md:text-6xl text-white">Curated & Community</h1>
+           <h1 className="font-serif text-5xl md:text-6xl text-white">{t('content.curatedCommunity')}</h1>
         </motion.div>
       </div>
 
@@ -52,17 +54,17 @@ const Others: React.FC = () => {
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row items-center gap-12 mb-16">
             <div className="md:w-1/2">
-              <span className="text-primary font-bold uppercase tracking-widest text-xs mb-4 block">The Pantry</span>
-              <h2 className="font-serif text-4xl mb-6 text-dark">Mt. Elgon Reserve Coffee</h2>
+              <span className="text-primary font-bold uppercase tracking-widest text-xs mb-4 block">{t('content.pantry')}</span>
+              <h2 className="font-serif text-4xl mb-6 text-dark">{t('content.coffeeTitle')}</h2>
               <p className="text-gray-600 leading-relaxed mb-8">
                 Grown in the volcanic soils of Mt. Elgon, our exclusive coffee selection brings the rich, complex flavors of the Kenyan highlands to your cup. Hand-picked, sun-dried, and roasted to perfection.
               </p>
               <div className="flex items-center gap-4 text-sm font-medium text-dark">
                 <div className="flex items-center gap-2">
-                  <Coffee size={18} className="text-primary" /> Single Origin
+                  <Coffee size={18} className="text-primary" /> {t('content.singleOrigin')}
                 </div>
                 <div className="flex items-center gap-2">
-                  <Heart size={18} className="text-primary" /> Fair Trade
+                  <Heart size={18} className="text-primary" /> {t('content.fairTrade')}
                 </div>
               </div>
             </div>
@@ -106,8 +108,8 @@ const Others: React.FC = () => {
           {/* Official Merchandise Section */}
           <div className="mt-16 flex flex-col items-center gap-12 md:flex-row">
             <div className="w-full md:w-1/2">
-              <span className="mb-4 block text-xs font-bold uppercase tracking-widest text-primary">The Collection</span>
-              <h3 className="mb-6 font-serif text-4xl text-dark md:text-5xl">Official Merchandise</h3>
+              <span className="mb-4 block text-xs font-bold uppercase tracking-widest text-primary">{t('content.collection')}</span>
+              <h3 className="mb-6 font-serif text-4xl text-dark md:text-5xl">{t('content.merchandise')}</h3>
               <p className="mb-8 leading-relaxed text-gray-600">
                 Carry a little piece of Manyatta with you. Explore our collection of thoughtfully made apparel and travel essentials, designed for life on the road and inspired by the Kenyan highlands.
               </p>
@@ -153,7 +155,7 @@ const Others: React.FC = () => {
                       <OptimizedImage src={item.image} alt={item.alt} fill objectFit="cover" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                     </div>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full inline-block mb-3">
-                      Apparel
+                      {t('content.apparel')}
                     </span>
                     <h4 className="font-serif text-xl text-dark mb-2">{item.name}</h4>
                     <p className="text-xs text-gray-500 mb-4 leading-relaxed">{item.description}</p>
@@ -161,7 +163,7 @@ const Others: React.FC = () => {
                   <div className="flex items-center justify-between pt-4 border-t border-gray-200/60">
                     <span className="font-medium text-dark text-sm">{item.price}</span>
                     <a href={CONCIERGE_1_WHATSAPP} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-primary hover:underline">
-                      Order via Concierge &rarr;
+                      {t('content.orderConcierge')}
                     </a>
                   </div>
                 </motion.div>
@@ -175,8 +177,8 @@ const Others: React.FC = () => {
       <section className="py-24 bg-dark text-white">
         <div className="container mx-auto px-6">
           <div className="text-center mb-16 max-w-2xl mx-auto px-4">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] mb-4 block text-primary"><a href="#our-responsibility" className="hover:text-white transition-colors">Our Responsibility</a></span>
-            <h2 className="font-serif text-4xl md:text-5xl font-medium mb-6 text-white">Giving Back</h2>
+            <span className="text-xs font-bold uppercase tracking-[0.2em] mb-4 block text-primary"><a href="#our-responsibility" className="hover:text-white transition-colors">{t('content.ourResponsibility')}</a></span>
+            <h2 className="font-serif text-4xl md:text-5xl font-medium mb-6 text-white">{t('content.givingBack')}</h2>
             <div className="w-24 h-1 bg-primary mx-auto rounded-full"></div>
           </div>
           
@@ -209,7 +211,7 @@ const Others: React.FC = () => {
                     whileHover={{ gap: "0.75rem" }}
                     className="inline-flex items-center gap-2 text-sm font-medium hover:text-primary transition-all"
                   >
-                    Read Impact Report <ArrowRight size={16} />
+                    {t('content.impactReport')} <ArrowRight size={16} />
                   </motion.button>
                 </div>
               </motion.div>
@@ -223,7 +225,7 @@ const Others: React.FC = () => {
         <div className="container mx-auto px-6">
           <div className="text-center mb-16 max-w-2xl mx-auto px-4 lg:hidden">
             <span className="text-xs font-bold uppercase tracking-[0.2em] mb-4 block text-primary"><a href="#the-journal" className="hover:text-dark transition-colors">The Journal</a></span>
-            <h2 className="font-serif text-4xl md:text-5xl font-medium mb-6 text-dark">Stories</h2>
+            <h2 className="font-serif text-4xl md:text-5xl font-medium mb-6 text-dark">{t('content.stories')}</h2>
             <div className="w-24 h-1 bg-primary mx-auto rounded-full"></div>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
@@ -265,7 +267,7 @@ const Others: React.FC = () => {
                         onClick={() => setSelectedStory(index)} 
                         className="text-dark text-sm font-medium underline decoration-gray-300 underline-offset-4 transition-all"
                       >
-                        Read Story
+                        {t('content.readStory')}
                       </motion.button>
                     </div>
                   </motion.div>

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import {
@@ -40,6 +41,7 @@ function statusBadgeClass(status: string) {
 }
 
 const Profile: React.FC = () => {
+  const { t, i18n } = useTranslation();
   const { user, signOut } = useAuth();
   const [bookings, setBookings] = useState<BookingWithDetails[]>([]);
   const [loading, setLoading] = useState(true);
@@ -96,7 +98,7 @@ const Profile: React.FC = () => {
               className="text-xs font-bold uppercase tracking-[0.3em] mb-2 block"
               style={{ color: COLORS.primary }}
             >
-              Your account
+              {t('content.account')}
             </span>
             <h1
               className="font-serif text-4xl text-dark"
@@ -112,25 +114,25 @@ const Profile: React.FC = () => {
               className="px-6 py-3 rounded-full text-sm font-bold uppercase tracking-widest text-white"
               style={{ backgroundColor: COLORS.primary }}
             >
-              New booking
+              {t('content.newBooking')}
             </Link>
             <button
               type="button"
               onClick={() => signOut()}
               className="px-6 py-3 rounded-full text-sm font-bold uppercase tracking-widest border border-gray-300 text-gray-700 hover:bg-gray-100"
             >
-              Sign out
+              {t('content.signOut')}
             </button>
           </div>
         </header>
 
         <section>
-          <h2 className="font-serif text-2xl text-dark mb-6">Booking history</h2>
+          <h2 className="font-serif text-2xl text-dark mb-6">{t('content.bookingHistory')}</h2>
 
           {loading && (
             <div className="flex items-center gap-2 text-gray-500 py-12 justify-center">
               <Loader2 className="animate-spin" size={22} />
-              Loading bookings…
+              {t('content.loadingBookings')}
             </div>
           )}
 
@@ -147,13 +149,13 @@ const Profile: React.FC = () => {
           {!loading && bookings.length === 0 && (
             <div className={`${COMPONENT_STYLES.card.base} p-10 text-center`}>
               <Compass size={40} className="mx-auto text-primary mb-4" />
-              <p className="text-gray-600 mb-6">You have no bookings yet.</p>
+              <p className="text-gray-600 mb-6">{t('content.noBookings')}</p>
               <Link
                 to="/booking"
                 className="inline-block px-8 py-3 rounded-full text-sm font-bold uppercase tracking-widest text-white"
                 style={{ backgroundColor: COLORS.primary }}
               >
-                Book your first stay
+                {t('content.bookFirstStay')}
               </Link>
             </div>
           )}
@@ -208,7 +210,7 @@ const Profile: React.FC = () => {
                         className="flex items-center gap-1 text-sm text-gray-500 hover:text-red-600 transition-colors disabled:opacity-50"
                       >
                         <XCircle size={16} />
-                        {cancellingId === b.id ? 'Cancelling…' : 'Cancel request'}
+                        {cancellingId === b.id ? t('content.cancelling') : t('content.cancelBooking')}
                       </button>
                     )}
                   </div>

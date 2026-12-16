@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { ArrowRight, Mountain, Binoculars, Building2, MessageCircle, Phone } from 'lucide-react';
@@ -23,6 +24,7 @@ import {
 } from '../constants';
 
 const Home: React.FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const handleStartJourney = () => {
@@ -72,7 +74,7 @@ const Home: React.FC = () => {
             transition={{ delay: 0.5 }}
             className="text-white/90 text-xs sm:text-sm md:text-base tracking-[0.3em] uppercase mb-4 sm:mb-6 font-medium"
           >
-            Welcome to New Manyatta Kenya
+            {t('content.homeWelcome')}
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
@@ -90,7 +92,7 @@ const Home: React.FC = () => {
             className="bg-primary hover:bg-[#c4492e] text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full text-xs sm:text-sm font-bold tracking-widest uppercase transition-all flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2"
             onClick={handleStartJourney}
           >
-            Start Your Journey
+            {t('content.startJourney')}
             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
           </motion.button>
         </div>
@@ -100,7 +102,7 @@ const Home: React.FC = () => {
         <div className="container mx-auto px-4 sm:px-6">
           <div className="mx-auto flex max-w-6xl flex-col gap-8 rounded-3xl bg-dark p-5 text-white shadow-xl sm:p-10 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-xl">
-              <h3 className="font-serif text-3xl sm:text-4xl">Chat with Us</h3>
+              <h3 className="font-serif text-3xl sm:text-4xl">{t('content.chatWithUs')}</h3>
             </div>
             <div className="grid w-full gap-3 sm:grid-cols-2 lg:max-w-xl">
               {[{ display: CONCIERGE_1_DISPLAY, whatsapp: CONCIERGE_1_WHATSAPP, phone: CONCIERGE_1_PHONE }, { display: CONCIERGE_2_DISPLAY, whatsapp: CONCIERGE_2_WHATSAPP, phone: CONCIERGE_2_PHONE }].map((contact) => (
@@ -120,7 +122,7 @@ const Home: React.FC = () => {
       {/* Experience Teasers */}
       <section className="py-16 sm:py-20 bg-white">
         <div className="container mx-auto px-4 sm:px-6">
-          <SectionHeader title="Homes & Safaris" />
+          <SectionHeader title={t('content.homesAndSafaris')} />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {/* Card 1 */}
@@ -146,9 +148,9 @@ const Home: React.FC = () => {
                       <div className="p-2 bg-primary rounded-lg flex-shrink-0">
                         <Mountain size={20} />
                       </div>
-                      <h3 className="font-serif text-xl sm:text-2xl font-semibold">Mountain Villas</h3>
+                      <h3 className="font-serif text-xl sm:text-2xl font-semibold">{t('navigation.mountainVillas')}</h3>
                     </div>
-                    <p className="text-white/90 text-sm leading-relaxed">Tranquil villas nestled in the misty slopes of Mt. Kenya.</p>
+                    <p className="text-white/90 text-sm leading-relaxed">{t('content.mountainDescription')}</p>
                   </div>
                 </div>
               </motion.div>
@@ -177,9 +179,9 @@ const Home: React.FC = () => {
                       <div className="p-2 bg-primary rounded-lg flex-shrink-0">
                         <Building2 size={20} />
                       </div>
-                      <h3 className="font-serif text-xl sm:text-2xl font-semibold">Apartments</h3>
+                      <h3 className="font-serif text-xl sm:text-2xl font-semibold">{t('content.apartments')}</h3>
                     </div>
-                    <p className="text-white/90 text-sm leading-relaxed">Sophisticated apartments in the heart of Nairobi.</p>
+                    <p className="text-white/90 text-sm leading-relaxed">{t('content.apartmentDescription')}</p>
                   </div>
                 </div>
               </motion.div>
@@ -208,9 +210,9 @@ const Home: React.FC = () => {
                       <div className="p-2 bg-primary rounded-lg flex-shrink-0">
                         <Binoculars size={20} />
                       </div>
-                      <h3 className="font-serif text-xl sm:text-2xl font-semibold">Safaris</h3>
+                      <h3 className="font-serif text-xl sm:text-2xl font-semibold">{t('navigation.safaris')}</h3>
                     </div>
-                    <p className="text-white/90 text-sm leading-relaxed">Immersive game drives connecting you to nature&apos;s rhythm.</p>
+                    <p className="text-white/90 text-sm leading-relaxed">{t('content.safariDescription')}</p>
                   </div>
                 </div>
               </motion.div>
@@ -223,11 +225,11 @@ const Home: React.FC = () => {
       <section className="py-24 bg-stone-100 relative overflow-hidden">
         <div className="container mx-auto px-6 text-center relative z-10">
           <p className="font-serif text-3xl md:text-5xl text-dark leading-tight max-w-4xl mx-auto mb-8">
-            For us, it is not just about the stay, it is everything about the stay.
+            {t('content.philosophy')}
           </p>
           <div className="flex items-center justify-center gap-4">
             <div className="h-px w-12 bg-gray-300"></div>
-            <span className="text-xs font-bold uppercase tracking-widest text-gray-500">New Manyatta Philosophy</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-gray-500">{t('content.philosophyLabel')}</span>
             <div className="h-px w-12 bg-gray-300"></div>
           </div>
         </div>
