@@ -82,6 +82,7 @@ const Home: React.FC = () => {
             transition={{ delay: 0.7 }}
             className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-serif text-white mb-6 sm:mb-8 leading-tight max-w-5xl"
           >
+            {t('content.homeHeroTitle')}
           </motion.h1>
           <motion.button
             initial={{ opacity: 0, y: 20 }}

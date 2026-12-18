@@ -105,13 +105,132 @@ const supplementalContent: Record<string, Record<string, string>> = {
   pl: {
     apartments: 'Apartamenty', tour_weekend_title: 'Weekendowe safari', tour_weekend_duration: '2 noce', tour_weekend_description: 'Intensywny wypad na łono natury, idealny do obserwacji nosorożców i skrytych mieszkańców lasu.', tour_mountain_title: 'To, co najlepsze w Kenii', tour_mountain_duration: '3 noce', tour_mountain_description: 'Poznaj zmieniające się krajobrazy od bujnych górskich lasów po półpustynne tereny północy.', tour_north_of_kenya_title: 'Północna Kenia', tour_north_of_kenya_duration: 'Zobacz pełny plan podróży', tour_north_of_kenya_description: 'Odkryj krajobrazy, dziką przyrodę i kulturę północnej Kenii podczas starannie zaplanowanej wyprawy.', tour_grand_title: 'Szlak wokół góry Kenia', tour_grand_duration: '8 nocy', tour_grand_description: 'Niezapomniana wyprawa przez jeziora Wielkiego Rowu, górskie lasy i odległe dzikie tereny.', safarisTitle: 'Twoja podróż', safarisStory: 'Nasza historia', safariIntro: 'Dzięki ponad 25-letniemu doświadczeniu tworzymy wyjątkowe wyprawy przez krajobrazy, dziką przyrodę i kulturę Kenii, które na długo pozostają w pamięci.', customizeDescription: 'Chcesz połączyć plażowy wypoczynek z górską wędrówką lub zwiedzanie miasta z safari? Nasz zespół concierge przygotuje trasę na miarę.', bookingDescription: 'Rejestracja nie jest wymagana. Wyślij zapytanie bezpośrednio przez WhatsApp lub e-mail.', loadingListing: 'Ładowanie obiektu…', selectListing: 'Wybierz obiekt', chooseListing: 'Wybierz obiekt poniżej lub wróć do strony obiektu, aby go wstępnie wybrać.', cityExperiences: 'Atrakcje miejskie', urbanLiving: 'Życie miejskie', safariExperiences: 'Safari', ourStory: 'Nasza historia', subscribeMessage: 'Zapisz się, aby otrzymywać wyjątkowe oferty i opowieści z safari.', yourEmail: 'Twój adres e-mail', emailAddress: 'Adres e-mail', privacyPolicy: 'Polityka prywatności', termsOfService: 'Warunki korzystania z usługi', loadingBookings: 'Ładowanie rezerwacji…', cancelBooking: 'Anuluj prośbę', cancelling: 'Anulowanie…', cancelConfirm: 'Anulować tę prośbę o rezerwację?', signInDescription: 'Zaloguj się, aby rezerwować pobyty i zarządzać rezerwacjami.', pleaseWait: 'Proszę czekać…', confirmEmail: 'Potwierdzanie adresu e-mail', emailConfirmed: 'Adres e-mail potwierdzony', confirmationFailed: 'Nie udało się potwierdzić', returnToSignIn: 'Wróć do logowania',
   },
+  sw: {
+    apartments: 'Fleti',
+    mountainDescription: 'Vila za utulivu zilizojikita kwenye miteremko yenye ukungu ya Mlima Kenya.',
+    apartmentDescription: 'Fleti za kifahari katikati ya Nairobi.',
+    safariDescription: 'Safari za kusisimua zinazokuunganisha na mapigo ya asili.',
+    philosophy: 'Kwetu, si mahali pa kukaa tu—ni kila kitu kinachofanya ukaaji uwe wa kipekee.',
+    philosophyLabel: 'Falsafa ya New Manyatta',
+  },
+};
+
+const sharedFooterTranslations: Record<string, Record<string, string>> = {
+  en: {
+    homeHeroTitle: 'Discover the soul of Kenya',
+    footerDescription: 'With a focus on quality, uniqueness, and a homey atmosphere, New Manyatta seeks to enrich the overall guest experience while showcasing the beauty of this dynamic country.',
+    explore: 'Explore', urbanLiving: 'Urban Living', safariExperiences: 'Safari Experiences', ourStory: 'Our Story', contactUs: 'Contact Us', newsletter: 'Newsletter',
+    subscribeMessage: 'Subscribe for exclusive offers and safari tales.', yourEmail: 'Email address', subscribe: 'Subscribe', allRightsReserved: 'All rights reserved.', privacyPolicy: 'Privacy Policy', termsOfService: 'Terms of Service',
+  },
+  sw: {
+    homeHeroTitle: 'Gundua roho ya Kenya',
+    footerDescription: 'Kwa kuzingatia ubora, upekee na mazingira ya nyumbani, New Manyatta inalenga kuboresha ukaaji wa wageni huku ikionyesha uzuri wa nchi hii yenye mandhari mbalimbali.',
+    explore: 'Gundua', urbanLiving: 'Maisha ya Mjini', safariExperiences: 'Matukio ya Safari', ourStory: 'Hadithi Yetu', contactUs: 'Wasiliana Nasi', newsletter: 'Jarida',
+    subscribeMessage: 'Jisajili upokee ofa za kipekee na hadithi za safari.', yourEmail: 'Anwani ya barua pepe', subscribe: 'Jisajili', allRightsReserved: 'Haki zote zimehifadhiwa.', privacyPolicy: 'Sera ya Faragha', termsOfService: 'Masharti ya Huduma',
+  },
+  es: {
+    homeHeroTitle: 'Descubra el alma de Kenia',
+    footerDescription: 'Con un enfoque en la calidad, la singularidad y un ambiente acogedor, New Manyatta busca enriquecer la estancia de cada huésped y mostrar la belleza de este país dinámico.',
+    explore: 'Explorar', urbanLiving: 'Vida urbana', safariExperiences: 'Experiencias de safari', ourStory: 'Nuestra historia', contactUs: 'Contáctenos', newsletter: 'Boletín',
+    subscribeMessage: 'Suscríbase para recibir ofertas exclusivas e historias de safari.', yourEmail: 'Correo electrónico', subscribe: 'Suscribirse', allRightsReserved: 'Todos los derechos reservados.', privacyPolicy: 'Política de privacidad', termsOfService: 'Términos del servicio',
+  },
+  fr: {
+    homeHeroTitle: 'Découvrez l’âme du Kenya',
+    footerDescription: 'En privilégiant la qualité, l’originalité et une atmosphère chaleureuse, New Manyatta souhaite enrichir chaque séjour tout en révélant la beauté de ce pays dynamique.',
+    explore: 'Explorer', urbanLiving: 'Vie urbaine', safariExperiences: 'Expériences safari', ourStory: 'Notre histoire', contactUs: 'Nous contacter', newsletter: 'Lettre d’information',
+    subscribeMessage: 'Inscrivez-vous pour recevoir des offres exclusives et des récits de safari.', yourEmail: 'Adresse e-mail', subscribe: 'S’inscrire', allRightsReserved: 'Tous droits réservés.', privacyPolicy: 'Politique de confidentialité', termsOfService: 'Conditions d’utilisation',
+  },
+  it: {
+    homeHeroTitle: 'Scopri l’anima del Kenya',
+    footerDescription: 'Attenta alla qualità, all’unicità e a un’atmosfera familiare, New Manyatta desidera arricchire il soggiorno di ogni ospite e mostrare la bellezza di questo paese dinamico.',
+    explore: 'Esplora', urbanLiving: 'Vita in città', safariExperiences: 'Esperienze safari', ourStory: 'La nostra storia', contactUs: 'Contattaci', newsletter: 'Newsletter',
+    subscribeMessage: 'Iscriviti per offerte esclusive e racconti di safari.', yourEmail: 'Indirizzo email', subscribe: 'Iscriviti', allRightsReserved: 'Tutti i diritti riservati.', privacyPolicy: 'Informativa sulla privacy', termsOfService: 'Termini di servizio',
+  },
+  de: {
+    homeHeroTitle: 'Entdecken Sie Kenias Seele',
+    footerDescription: 'Mit Fokus auf Qualität, Einzigartigkeit und eine wohnliche Atmosphäre möchte New Manyatta den Aufenthalt bereichern und zugleich die Schönheit dieses vielfältigen Landes zeigen.',
+    explore: 'Entdecken', urbanLiving: 'Stadtleben', safariExperiences: 'Safari-Erlebnisse', ourStory: 'Unsere Geschichte', contactUs: 'Kontakt', newsletter: 'Newsletter',
+    subscribeMessage: 'Abonnieren Sie exklusive Angebote und Safari-Geschichten.', yourEmail: 'E-Mail-Adresse', subscribe: 'Abonnieren', allRightsReserved: 'Alle Rechte vorbehalten.', privacyPolicy: 'Datenschutzerklärung', termsOfService: 'Nutzungsbedingungen',
+  },
+  pl: {
+    homeHeroTitle: 'Odkryj duszę Kenii',
+    footerDescription: 'Stawiając na jakość, wyjątkowość i domową atmosferę, New Manyatta chce wzbogacać pobyt gości i ukazywać piękno tego niezwykłego kraju.',
+    explore: 'Odkrywaj', urbanLiving: 'Życie miejskie', safariExperiences: 'Safari', ourStory: 'Nasza historia', contactUs: 'Kontakt', newsletter: 'Newsletter',
+    subscribeMessage: 'Zapisz się, aby otrzymywać wyjątkowe oferty i opowieści z safari.', yourEmail: 'Adres e-mail', subscribe: 'Zapisz się', allRightsReserved: 'Wszelkie prawa zastrzeżone.', privacyPolicy: 'Polityka prywatności', termsOfService: 'Warunki korzystania z usługi',
+  },
+};
+
+const villaTranslations: Record<string, Record<string, string>> = {
+  en: {
+    mountainSubtitle: 'Experience the serenity of Mt. Kenya in our exclusive villas.', exclusiveVilla: 'Exclusive Villa', villaHighlights: 'Villa Highlights', living: 'Living:', bedrooms: 'Bedrooms:', kitchen: 'Kitchen:',
+    villa_narumoru_name: 'Narumoru Mountain Villa', villa_narumoru_location: 'Bordering Mt. Kenya National Park',
+    villa_narumoru_description: 'The Narumoru Mountain Villa is one of the most beautiful homes in the area, with unique handmade designs. It sits on an extraordinary 8-acre forest with over half a kilometer of river frontage. Wildlife—including colobus monkeys, antelopes, and hundreds of bird species—visits the grounds, while the villa offers exceptional privacy and a calm, nature-filled setting.',
+    villa_narumoru_living: 'Spacious lounge with a fireplace and outdoor seating overlooking the grounds.', villa_narumoru_bedrooms: 'Three bedrooms and a separate bathroom; the master bedroom is ensuite with a walk-in closet.', villa_narumoru_kitchen: 'A fully equipped separate kitchen with a dining area for four.',
+    villa_burguret_name: 'Burguret Mountain Villa', villa_burguret_location: 'On the slopes of Mt. Kenya',
+    villa_burguret_description: 'Burguret Mountain Villa is a luxurious three-bedroom bungalow set on 2.2 acres of African bushland filled with leleshwa and cedar trees. It blends classic British architecture with Kenyan Lamu coastal design, featuring handmade coastal furniture and mvule wood.',
+    villa_burguret_living: 'Spacious lounge with a fireplace and outdoor seating overlooking the swimming pool.', villa_burguret_bedrooms: 'Three ensuite bedrooms: one master bedroom with a walk-in closet and two guest bedrooms.', villa_burguret_kitchen: 'A fully equipped separate kitchen with a dining area for four.',
+  },
+  sw: {
+    mountainSubtitle: 'Furahia utulivu wa Mlima Kenya katika vila zetu za kipekee.', exclusiveVilla: 'Vila ya Kipekee', villaHighlights: 'Sifa za Vila', living: 'Sebule:', bedrooms: 'Vyumba vya kulala:', kitchen: 'Jikoni:',
+    villa_narumoru_name: 'Vila ya Milimani ya Narumoru', villa_narumoru_location: 'Inapakana na Hifadhi ya Kitaifa ya Mlima Kenya',
+    villa_narumoru_description: 'Vila ya Milimani ya Narumoru ni mojawapo ya nyumba nzuri zaidi katika eneo hili, yenye miundo ya kipekee iliyotengenezwa kwa mikono. Iko kwenye msitu wa ekari 8 wenye ukingo wa mto unaozidi nusu kilomita. Wanyamapori kama tumbili wa colobus, swala na mamia ya aina za ndege hutembelea eneo hili, huku vila ikitoa faragha, utulivu na mazingira yaliyozungukwa na asili.',
+    villa_narumoru_living: 'Sebule pana yenye meko na viti vya nje vinavyoangalia eneo la bustani.', villa_narumoru_bedrooms: 'Vyumba vitatu vya kulala na bafu tofauti; chumba kikuu kina bafu lake na kabati la kuingia.', villa_narumoru_kitchen: 'Jiko tofauti lenye vifaa kamili na eneo la kulia la watu wanne.',
+    villa_burguret_name: 'Vila ya Milimani ya Burguret', villa_burguret_location: 'Kwenye miteremko ya Mlima Kenya',
+    villa_burguret_description: 'Vila ya Milimani ya Burguret ni nyumba ya kifahari ya ghorofa moja yenye vyumba vitatu, iliyoko kwenye ekari 2.2 za pori la Afrika lenye miti ya leleshwa na mierezi. Muundo wake unaunganisha usanifu wa jadi wa Uingereza na mitindo ya pwani ya Lamu, pamoja na samani zilizotengenezwa kwa mikono kwa kutumia mbao za mvule.',
+    villa_burguret_living: 'Sebule pana yenye meko na viti vya nje vinavyoangalia bwawa la kuogelea.', villa_burguret_bedrooms: 'Vyumba vitatu vyenye mabafu ya ndani: chumba kikuu chenye kabati la kuingia na vyumba viwili vya wageni.', villa_burguret_kitchen: 'Jiko tofauti lenye vifaa kamili na eneo la kulia la watu wanne.',
+  },
+  es: {
+    mountainSubtitle: 'Disfrute de la serenidad del monte Kenia en nuestras villas exclusivas.', exclusiveVilla: 'Villa exclusiva', villaHighlights: 'Lo mejor de la villa', living: 'Sala de estar:', bedrooms: 'Dormitorios:', kitchen: 'Cocina:',
+    villa_narumoru_name: 'Villa de montaña de Narumoru', villa_narumoru_location: 'Junto al Parque Nacional del Monte Kenia',
+    villa_narumoru_description: 'La Villa de Montaña de Narumoru es una de las casas más bonitas de la zona, con diseños artesanales únicos. Se encuentra en un extraordinario bosque privado de 8 acres y cuenta con más de medio kilómetro de ribera. Por la finca pasan colobos, antílopes y cientos de especies de aves; la villa ofrece privacidad y un entorno sereno rodeado de naturaleza.',
+    villa_narumoru_living: 'Amplio salón con chimenea y zona exterior con vistas a los jardines.', villa_narumoru_bedrooms: 'Tres dormitorios y un baño independiente; el dormitorio principal tiene baño privado y vestidor.', villa_narumoru_kitchen: 'Cocina independiente totalmente equipada con comedor para cuatro personas.',
+    villa_burguret_name: 'Villa de montaña de Burguret', villa_burguret_location: 'En las laderas del monte Kenia',
+    villa_burguret_description: 'La Villa de Montaña de Burguret es un bungalow de lujo de tres dormitorios situado en 2,2 acres de bosque africano con árboles de leleshwa y cedro. Combina la arquitectura clásica británica con el diseño costero de Lamu, con muebles artesanales de la costa y madera de mvule.',
+    villa_burguret_living: 'Amplio salón con chimenea y zona exterior con vistas a la piscina.', villa_burguret_bedrooms: 'Tres dormitorios con baño privado: uno principal con vestidor y dos para invitados.', villa_burguret_kitchen: 'Cocina independiente totalmente equipada con comedor para cuatro personas.',
+  },
+  fr: {
+    mountainSubtitle: 'Découvrez la sérénité du mont Kenya dans nos villas exclusives.', exclusiveVilla: 'Villa exclusive', villaHighlights: 'Les atouts de la villa', living: 'Séjour :', bedrooms: 'Chambres :', kitchen: 'Cuisine :',
+    villa_narumoru_name: 'Villa de montagne de Narumoru', villa_narumoru_location: 'À la limite du parc national du mont Kenya',
+    villa_narumoru_description: 'La villa de montagne de Narumoru est l’une des plus belles maisons de la région, avec des créations artisanales uniques. Elle se trouve au cœur d’une forêt exceptionnelle de 8 acres et dispose de plus de 500 mètres de rivière en bordure. Colobes, antilopes et des centaines d’espèces d’oiseaux fréquentent le domaine, qui offre calme, intimité et nature.',
+    villa_narumoru_living: 'Grand salon avec cheminée et espace extérieur donnant sur le domaine.', villa_narumoru_bedrooms: 'Trois chambres et une salle de bains séparée ; la chambre principale dispose d’une salle de bains privative et d’un dressing.', villa_narumoru_kitchen: 'Cuisine indépendante entièrement équipée avec coin repas pour quatre personnes.',
+    villa_burguret_name: 'Villa de montagne de Burguret', villa_burguret_location: 'Sur les pentes du mont Kenya',
+    villa_burguret_description: 'La villa de montagne de Burguret est un bungalow luxueux de trois chambres, situé sur 2,2 acres de brousse africaine parsemée de leleshwa et de cèdres. Elle associe architecture britannique classique et design côtier de Lamu, avec du mobilier artisanal et du bois de mvule.',
+    villa_burguret_living: 'Grand salon avec cheminée et espace extérieur donnant sur la piscine.', villa_burguret_bedrooms: 'Trois chambres avec salle de bains privative : une suite parentale avec dressing et deux chambres d’amis.', villa_burguret_kitchen: 'Cuisine indépendante entièrement équipée avec coin repas pour quatre personnes.',
+  },
+  it: {
+    mountainSubtitle: 'Vivi la serenità del Monte Kenya nelle nostre ville esclusive.', exclusiveVilla: 'Villa esclusiva', villaHighlights: 'Punti di forza della villa', living: 'Soggiorno:', bedrooms: 'Camere:', kitchen: 'Cucina:',
+    villa_narumoru_name: 'Villa di montagna di Narumoru', villa_narumoru_location: 'Al confine con il Parco Nazionale del Monte Kenya',
+    villa_narumoru_description: 'La Villa di Montagna di Narumoru è una delle case più belle della zona, con arredi artigianali unici. Sorge in una straordinaria foresta privata di 8 acri e offre oltre mezzo chilometro di fronte sul fiume. Colobi, antilopi e centinaia di specie di uccelli visitano la proprietà, che garantisce privacy, tranquillità e un ambiente immerso nella natura.',
+    villa_narumoru_living: 'Ampio soggiorno con camino e area esterna affacciata sul parco.', villa_narumoru_bedrooms: 'Tre camere e un bagno separato; la camera padronale ha bagno privato e cabina armadio.', villa_narumoru_kitchen: 'Cucina separata completamente attrezzata con zona pranzo per quattro persone.',
+    villa_burguret_name: 'Villa di montagna di Burguret', villa_burguret_location: 'Sulle pendici del Monte Kenya',
+    villa_burguret_description: 'La Villa di Montagna di Burguret è un bungalow di lusso con tre camere, immerso in 2,2 acri di boscaglia africana tra alberi di leleshwa e cedro. Unisce l’architettura classica britannica al design costiero di Lamu, con mobili artigianali e legno di mvule.',
+    villa_burguret_living: 'Ampio soggiorno con camino e area esterna affacciata sulla piscina.', villa_burguret_bedrooms: 'Tre camere con bagno privato: una suite padronale con cabina armadio e due camere per gli ospiti.', villa_burguret_kitchen: 'Cucina separata completamente attrezzata con zona pranzo per quattro persone.',
+  },
+  de: {
+    mountainSubtitle: 'Erleben Sie die Ruhe des Mount Kenya in unseren exklusiven Villen.', exclusiveVilla: 'Exklusive Villa', villaHighlights: 'Highlights der Villa', living: 'Wohnbereich:', bedrooms: 'Schlafzimmer:', kitchen: 'Küche:',
+    villa_narumoru_name: 'Bergvilla Narumoru', villa_narumoru_location: 'Direkt am Mount-Kenya-Nationalpark',
+    villa_narumoru_description: 'Die Bergvilla Narumoru zählt zu den schönsten Häusern der Region und besticht durch einzigartige handgefertigte Details. Sie liegt in einem außergewöhnlichen, acht Acre großen Waldgebiet und bietet mehr als einen halben Kilometer Flussufer. Colobusaffen, Antilopen und Hunderte Vogelarten besuchen das Anwesen; zugleich bietet die Villa viel Privatsphäre und eine ruhige, naturnahe Umgebung.',
+    villa_narumoru_living: 'Großzügiger Wohnbereich mit Kamin und Außensitzbereich mit Blick auf das Gelände.', villa_narumoru_bedrooms: 'Drei Schlafzimmer und ein separates Bad; das Hauptschlafzimmer verfügt über ein eigenes Bad und einen begehbaren Kleiderschrank.', villa_narumoru_kitchen: 'Separate, voll ausgestattete Küche mit Essbereich für vier Personen.',
+    villa_burguret_name: 'Bergvilla Burguret', villa_burguret_location: 'An den Hängen des Mount Kenya',
+    villa_burguret_description: 'Die Bergvilla Burguret ist ein luxuriöser Bungalow mit drei Schlafzimmern auf 2,2 Acre afrikanischem Buschland mit Leleshwa- und Zedernbäumen. Sie verbindet klassische britische Architektur mit dem Küstenstil von Lamu und bietet handgefertigte Möbel sowie Mvule-Holz.',
+    villa_burguret_living: 'Großzügiger Wohnbereich mit Kamin und Außensitzbereich mit Blick auf den Pool.', villa_burguret_bedrooms: 'Drei Schlafzimmer mit eigenem Bad: ein Hauptschlafzimmer mit begehbarem Kleiderschrank und zwei Gästezimmer.', villa_burguret_kitchen: 'Separate, voll ausgestattete Küche mit Essbereich für vier Personen.',
+  },
+  pl: {
+    mountainSubtitle: 'Odkryj spokój góry Kenia w naszych wyjątkowych willach.', exclusiveVilla: 'Ekskluzywna willa', villaHighlights: 'Atuty willi', living: 'Salon:', bedrooms: 'Sypialnie:', kitchen: 'Kuchnia:',
+    villa_narumoru_name: 'Górska willa w Narumoru', villa_narumoru_location: 'Przy granicy Parku Narodowego Góry Kenia',
+    villa_narumoru_description: 'Górska willa w Narumoru to jeden z najpiękniejszych domów w okolicy, wyróżniający się unikalnymi ręcznie wykonanymi detalami. Położona jest w niezwykłym, prywatnym lesie o powierzchni 8 akrów i ma ponad pół kilometra nadrzecznej działki. Teren odwiedzają gerezy, antylopy i setki gatunków ptaków, a willa zapewnia prywatność, spokój i bliskość natury.',
+    villa_narumoru_living: 'Przestronny salon z kominkiem i miejscami do siedzenia na zewnątrz z widokiem na teren posesji.', villa_narumoru_bedrooms: 'Trzy sypialnie i osobna łazienka; główna sypialnia ma własną łazienkę i garderobę.', villa_narumoru_kitchen: 'Oddzielna, w pełni wyposażona kuchnia z jadalnią dla czterech osób.',
+    villa_burguret_name: 'Górska willa w Burguret', villa_burguret_location: 'Na zboczach góry Kenia',
+    villa_burguret_description: 'Górska willa w Burguret to luksusowy bungalow z trzema sypialniami, położony na 2,2 akra afrykańskiego buszu porośniętego drzewami leleshwa i cedrami. Łączy klasyczną brytyjską architekturę z nadmorskim stylem Lamu, oferując ręcznie wykonane meble i drewno mvule.',
+    villa_burguret_living: 'Przestronny salon z kominkiem i miejscami do siedzenia na zewnątrz z widokiem na basen.', villa_burguret_bedrooms: 'Trzy sypialnie z łazienkami: główna z garderobą oraz dwie sypialnie gościnne.', villa_burguret_kitchen: 'Oddzielna, w pełni wyposażona kuchnia z jadalnią dla czterech osób.',
+  },
 };
 
 void i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    resources: Object.fromEntries(Object.entries(translations).map(([lng, resource]) => [lng, { translation: { ...resource, content: { ...resource.content, ...supplementalContent[lng] } } }])),
+    resources: Object.fromEntries(Object.entries(translations).map(([lng, resource]) => [lng, { translation: { ...resource, content: { ...resource.content, ...supplementalContent[lng], ...sharedFooterTranslations[lng], ...villaTranslations[lng] } } }])),
     fallbackLng: 'en',
     supportedLngs: Object.keys(translations),
     load: 'languageOnly',

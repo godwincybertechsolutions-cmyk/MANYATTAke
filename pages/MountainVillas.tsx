@@ -35,6 +35,8 @@ const MountainVillas: React.FC = () => {
   const navigate = useNavigate();
   const [modalOpen, setModalOpen] = useState(false);
 
+  const villaText = (villaId: string, field: string) => t(`content.villa_${villaId}_${field}`);
+
   const reserveVilla = (villaId: string, title: string) => {
     const state: BookingLocationState = {
       slug: resolvePropertySlug(villaId),
@@ -109,14 +111,14 @@ const MountainVillas: React.FC = () => {
                 {/* Text Content */}
                 <div className="w-full md:w-1/2">
                   <span className="text-primary font-bold uppercase tracking-widest text-xs mb-4 block">{t('content.exclusiveVilla')}</span>
-                  <h2 className="font-serif text-4xl mb-6 text-dark">{villa.details.title}</h2>
+                  <h2 className="font-serif text-4xl mb-6 text-dark">{villaText(villa.id, 'name')}</h2>
                   <div className="flex items-center gap-2 text-primary font-medium mb-6">
                     <MapPin size={20} />
-                    <span>{villa.details.location.main} • {villa.details.location.sub}</span>
+                    <span>{villa.details.location.main} • {villaText(villa.id, 'location')}</span>
                   </div>
 
                   <p className="text-gray-600 leading-relaxed text-lg mb-6">
-                    {villa.details.description}
+                    {villaText(villa.id, 'description')}
                   </p>
 
                   <div className="p-7 bg-gradient-to-br from-primary/5 via-primary/3 to-transparent rounded-2xl border border-primary/20 shadow-sm mb-8 hover:border-primary/40 transition-colors">
@@ -124,28 +126,28 @@ const MountainVillas: React.FC = () => {
                     <ul className="space-y-3">
                       <li className="flex items-start gap-3 text-sm text-gray-600">
                         <Check className="text-primary shrink-0 mt-0.5" size={16} />
-                        <span><strong>{t('content.living')}</strong> {villa.details.offers.living[0]}</span>
+                        <span><strong>{t('content.living')}</strong> {villaText(villa.id, 'living')}</span>
                       </li>
                       <li className="flex items-start gap-3 text-sm text-gray-600">
                         <Check className="text-primary shrink-0 mt-0.5" size={16} />
-                        <span><strong>{t('content.bedrooms')}</strong> {villa.details.offers.bedrooms}</span>
+                        <span><strong>{t('content.bedrooms')}</strong> {villaText(villa.id, 'bedrooms')}</span>
                       </li>
                       <li className="flex items-start gap-3 text-sm text-gray-600">
                         <Check className="text-primary shrink-0 mt-0.5" size={16} />
-                        <span><strong>{t('content.kitchen')}</strong> {villa.details.offers.kitchen}</span>
+                        <span><strong>{t('content.kitchen')}</strong> {villaText(villa.id, 'kitchen')}</span>
                       </li>
                     </ul>
                   </div>
 
                   <div className="grid grid-cols-1 gap-3 sm:flex sm:gap-4">
                     <button
-                      onClick={() => openGallery(villa.images, villa.details.title)}
+                      onClick={() => openGallery(villa.images, villaText(villa.id, 'name'))}
                       className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-dark px-5 py-3 text-sm font-medium uppercase tracking-widest text-dark shadow-sm transition-all duration-300 hover:bg-dark hover:text-white hover:shadow-md active:scale-95 sm:w-auto"
                     >
                       <Camera size={18} /> {t('content.viewGallery')}
                     </button>
                     <button
-                      onClick={() => reserveVilla(villa.id, villa.details.title)}
+                      onClick={() => reserveVilla(villa.id, villaText(villa.id, 'name'))}
                       className="min-h-12 w-full rounded-full bg-primary px-5 py-3 text-sm font-medium uppercase tracking-widest text-white shadow-md transition-all duration-300 hover:bg-[#c4492e] hover:shadow-lg active:scale-95 sm:w-auto"
                     >
                       {t('content.reserveNow')}
