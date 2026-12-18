@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
-import { Bed, Bath, Move, Check, Car, User, Camera, ArrowRight } from 'lucide-react';
+import { Bed, Check, Car, User, Camera, ArrowRight } from 'lucide-react';
 import { URBAN_APARTMENTS } from '../constants';
 import SectionHeader from '../components/SectionHeader';
 import { useNavigate } from 'react-router-dom';
@@ -144,11 +144,10 @@ const UrbanApartments: React.FC = () => {
 
                 {/* Details */}
                 <div className="p-8">
-                  <h3 className="font-serif text-3xl font-semibold mb-4 text-dark">{apt.name}</h3>
-                  <div className="flex items-center gap-6 text-gray-600 text-sm mb-6 font-medium">
-                    <span className="flex items-center gap-2 bg-gray-50 px-3 py-2 rounded-lg"><Bed size={18} className="text-primary" /> {apt.bedrooms} {t('content.bed')}</span>
-                    <span className="flex items-center gap-2 bg-gray-50 px-3 py-2 rounded-lg"><Bath size={18} className="text-primary" /> 2 Bath</span>
-                    <span className="flex items-center gap-2 bg-gray-50 px-3 py-2 rounded-lg"><Move size={18} className="text-primary" /> 120 sqm</span>
+                  <h3 className="font-serif text-3xl font-semibold mb-2 text-dark">{apt.name}</h3>
+                  <p className="mb-6 text-sm font-medium text-gray-600">{apt.location}</p>
+                  <div className="mb-6 flex items-center gap-3 text-sm font-medium text-gray-600">
+                    <span className="flex items-center gap-2 rounded-lg bg-gray-50 px-3 py-2"><Bed size={18} className="text-primary" /> {apt.bedrooms} {t('content.bed')}</span>
                   </div>
 
                   <div className="mb-6 rounded-xl border border-primary/20 bg-gradient-to-r from-primary/5 to-primary/10 p-5">
