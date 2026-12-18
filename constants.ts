@@ -14,6 +14,7 @@ export const PROPERTY_SLUG_BY_FRONTEND_ID: Record<string, string> = {
   alba: 'alba-gardens',
   'riverside-108': '108-riverside',
   riverside108: '108-riverside',
+  gtc: 'gtc-residences',
 };
 
 export function resolvePropertySlug(frontendId: string): string {
@@ -303,7 +304,39 @@ export const SAFARI_ITINERARIES: Itinerary[] = [
   }
 ];
 
+export const GTC_IMAGES = [
+  "/assets/GTC%20RESIDENCES%20APARTMENT%20PHOTOS-20261218T153053Z-1-001/GTC%20RESIDENCES%20APARTMENT%20PHOTOS/PHOTO-2026-09-17-22-33-29.jpg",
+  "/assets/GTC%20RESIDENCES%20APARTMENT%20PHOTOS-20261218T153053Z-1-001/GTC%20RESIDENCES%20APARTMENT%20PHOTOS/PHOTO-2026-09-17-22-33-30.jpg",
+  "/assets/GTC%20RESIDENCES%20APARTMENT%20PHOTOS-20261218T153053Z-1-001/GTC%20RESIDENCES%20APARTMENT%20PHOTOS/PHOTO-2026-09-17-22-39-08.jpg",
+  "/assets/GTC%20RESIDENCES%20APARTMENT%20PHOTOS-20261218T153053Z-1-001/GTC%20RESIDENCES%20APARTMENT%20PHOTOS/PHOTO-2026-09-17-22-39-09%202.jpg",
+  "/assets/GTC%20RESIDENCES%20APARTMENT%20PHOTOS-20261218T153053Z-1-001/GTC%20RESIDENCES%20APARTMENT%20PHOTOS/PHOTO-2026-09-17-22-39-09%203.jpg",
+  "/assets/GTC%20RESIDENCES%20APARTMENT%20PHOTOS-20261218T153053Z-1-001/GTC%20RESIDENCES%20APARTMENT%20PHOTOS/PHOTO-2026-09-17-22-39-09%204.jpg",
+  "/assets/GTC%20RESIDENCES%20APARTMENT%20PHOTOS-20261218T153053Z-1-001/GTC%20RESIDENCES%20APARTMENT%20PHOTOS/PHOTO-2026-09-17-22-39-09.jpg",
+  "/assets/GTC%20RESIDENCES%20APARTMENT%20PHOTOS-20261218T153053Z-1-001/GTC%20RESIDENCES%20APARTMENT%20PHOTOS/PHOTO-2026-09-17-22-39-10%202.jpg",
+  "/assets/GTC%20RESIDENCES%20APARTMENT%20PHOTOS-20261218T153053Z-1-001/GTC%20RESIDENCES%20APARTMENT%20PHOTOS/PHOTO-2026-09-17-22-39-10.jpg",
+  "/assets/GTC%20RESIDENCES%20APARTMENT%20PHOTOS-20261218T153053Z-1-001/GTC%20RESIDENCES%20APARTMENT%20PHOTOS/PHOTO-2026-09-17-22-39-11.jpg",
+];
+
 export const URBAN_APARTMENTS = [
+  {
+    id: "gtc",
+    name: "GTC Residence",
+    location: "Westlands",
+    bedrooms: 1,
+    rentLongTerm: "Price on request",
+    rentShortTerm: "Price on request",
+    image: GTC_IMAGES[0],
+    features: [
+      "Swimming pools",
+      "24/7 gym",
+      "Rooftop garden and jogging area",
+      "Children's play spaces",
+      "Multi-tier security",
+      "Parking",
+      "Direct access to GTC Mall, offices, and hospitality spaces including JW Marriott and Pan Pacific serviced suites",
+    ],
+    images: GTC_IMAGES,
+  },
   {
     id: "riverside-108",
     name: "108 Riverside Apartment",
